@@ -62,7 +62,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
         gdisk /dev/sda
         
     - If there are any partitions present remove them by creating a new, empty GUID partition table (`o`).
-2. Create a new *EFI System Partition* (EPS).
+2. Create a new EFI system partition (EPS).
     1. Press `n` and hit `Enter` to create a new partition.
     2. Press `Enter` to accept the default partition number (in this case 1).
     3. Press `Enter` again to accept the default first sector (in this case 2048).
@@ -84,3 +84,8 @@ This Wiki contains all information (instructions, command snippets, and files) n
 
 ##Formatting the System Disk
 
+1. The EFI System Partition must be formatted as `FAT32`:
+        
+        mkfs.fat -F32 /dev/sda1
+        
+2. The root partition will be formatted as `ext4`:
