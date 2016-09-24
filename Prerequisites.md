@@ -4,6 +4,7 @@
 2. Extract *Easy2Boot* to a new, empty directory.
 3. Run the `Make_E2B_USB_DRIVE (run as admin).cmd` script as administrator to create a bootable flash drive.
 4. Copy [UEFI-bootable](#uefi---bootable-images) images to the `_ISO/MAINMENU` directory.
+    - Optionally create a human-readable entry in the boot menu by dragging-and-dropping the `.imgPTN` file onto the `_ISO/docs/E2B Utilities/E2B TXT Maker.cmd` script.
 5. Ensure the flash drive is contiguous by running the `_ISO/docs/WINCONTIG/MAKE_THIS_DRIVE_CONTIGUOUS.cmd` script.
 
 #UEFI-bootable Images
