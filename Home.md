@@ -54,3 +54,6 @@ This Wiki contains all information (instructions, command snippets, and files) n
             timedatectl set-ntp true
             
     - After a while ensure the NTP synchronization was successful by running `timedatectl status` and look for `NTP synchronized: yes` in the output.
+
+##Partitioning the Disks
+
