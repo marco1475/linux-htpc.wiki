@@ -2,7 +2,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
 
 0. [Prerequisites](Prerequisites)
 
-9. [Common Tasks](CommonTasks)
+9. [Common Tasks](Common Tasks)
 
 #Installing the Operating System
 
