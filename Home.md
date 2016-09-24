@@ -31,5 +31,24 @@ This Wiki contains all information (instructions, command snippets, and files) n
     - If you have a 4K screen the default Linux kernel mode setting might not be able to set the correct resolution, resulting in a blank monitor screen ("There is no signal coming from your computer.").
     - To override Linux kernel mode setting:
         1. With `Arch Linux archiso x86_64 UEFI USB` selected hi `e`.
-        2. Add `nomodesetting` to the end of the command-line seting that appeared on the screen and hit `Enter`.
-6. You are now logged in as `root` on the virtual console of the Arch Linux installation medium.
+        2. Add `nomodesetting` to the end of the command-line setting that appeared on the screen and hit `Enter`.
+6. You are now logged in as `root` in the virtual console of the Arch Linux installation.
+
+##Installation Preparation
+
+1. Verify the boot mode:
+    - If the following command lists entries in the directory you have correctly booted using UEFI.
+    
+    ls /sys/firmware/efi/efivars
+    
+2. Verify the internet connection:
+    - Ping `archlinux.org` where you'll be downloading packages from; if you get no timeouts you are connected to the internet.
+    
+    ping -c archlinux.org
+    
+3. Update the system clock:
+    - Synchronize the CPU's clock over the internet via NTP.
+    
+    timedatectl set-ntp true
+    
+    - After a while ensure the NTP synchronization was successful by running `timedatectl status` and look for `NTP synchronized: yes` in the output.
