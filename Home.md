@@ -37,18 +37,18 @@ This Wiki contains all information (instructions, command snippets, and files) n
 ##Installation Preparation
 
 1. Verify the boot mode:
-    - If the following command lists entries in the directory you have correctly booted using UEFI.
-    
-    ls /sys/firmware/efi/efivars
-    
+    - If the following command lists entries in the directory you have correctly booted using UEFI.  
+            
+            ls /sys/firmware/efi/efivars
+            
 2. Verify the internet connection:
     - Ping `archlinux.org` where you'll be downloading packages from; if you get no timeouts you are connected to the internet.
-    
-    ping -c archlinux.org
-    
+            
+            ping -c archlinux.org
+            
 3. Update the system clock:
     - Synchronize the CPU's clock over the internet via NTP.
-    
-    timedatectl set-ntp true
-    
+            
+            timedatectl set-ntp true
+            
     - After a while ensure the NTP synchronization was successful by running `timedatectl status` and look for `NTP synchronized: yes` in the output.
