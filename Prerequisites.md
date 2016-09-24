@@ -2,10 +2,10 @@
 
 ##Bootable Flash Drive
 
-1. Download [EasywBoot](http://www.easy2boot.com/download/).
+1. Download [Easy2Boot](http://www.easy2boot.com/download/).
 2. Extract *Easy2Boot* to a new, empty directory.
 3. Run the `Make_E2B_USB_DRIVE (run as admin).cmd` script as administrator to create a bootable flash drive.
-4. Copy [[UEFI-bootable|#uefi---bootable-images]] to the `_ISO/MAINMENU` directory.
+4. Copy [[UEFI-bootable|#uefi-bootable-images]] to the `_ISO/MAINMENU` directory.
 5. Ensure the flash drive is contiguous by running the `_ISO/docs/WINCONTIG/MAKE_THIS_DRIVE_CONTIGUOUS.cmd` script.
 
 ##UEFI-bootable Images
