@@ -7,7 +7,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
 ##Getting to the Virtual Console
 
 0. Ensure that USB devices have a higher boot priority than the internal hard drive.
-    - When you see the ASRock boot screen, hit F2 to enter the *UEFI Setup*.
+    - When you see the ASRock boot screen, hit `F2` to enter the *UEFI Setup*.
     - On the *Boot* tab ensure the following `Boot Option Priorities`:
         1. `USB: <name of flash drive>`
         2. `UEFI: <name of flash drive>`
@@ -19,7 +19,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
 3. In the *Easy2Boot CSM Menu* select entry `4 Clover 64-bit UEFI Boot Menu (USB 2.0 ports only)` and hit `Enter`.
     - If your bootable flash drive is plugged into a non-USB 2.0 port you will have to:
         1. Reboot the machine.
-        2. When you see the ASRock screen, hit F11 to enter the *Boot Menu*.
+        2. When you see the ASRock screen, hit `F11` to enter the *Boot Menu*.
         3. Select `UEFI: <name of flash drive>` as the boot option.
     - Trying to boot the Arch UEFI boot image in MBR mode will result in the following Syslinux error message:  
         
