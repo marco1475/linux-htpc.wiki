@@ -2,6 +2,8 @@ This Wiki contains all information (instructions, command snippets, and files) n
 
 0. [Prerequisites](Prerequisites)
 
+9. [Common Tasks](CommonTasks)
+
 #Installing the Operating System
 
 ##Getting to the Virtual Console
