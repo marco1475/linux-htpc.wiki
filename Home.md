@@ -22,8 +22,10 @@ This Wiki contains all information (instructions, command snippets, and files) n
         2. When you see the ASRock screen, hit F11 to enter the *Boot Menu*.
         3. Select `UEFI: <name of flash drive>` as the boot option.
     - Trying to boot the Arch UEFI boot image in MBR mode will result in the following Syslinux error message:
-        > Unknown keyword in configuration file: PATH
-        > boot/syslinux/whichsys.c32: not a COM32R image
+
+> Unknown keyword in configuration file: PATH  
+> boot/syslinux/whichsys.c32: not a COM32R image
+
 4. In the *Clover 64-bit UEFI Boot Menu* select `Boot UEFI external from EASY2BOOT`.
 5. In the *Arch Linux Boot Menu* select `Arch Linux archiso x86_64 UEFI USB`.
     - If you have a 4K screen the default Linux kernel mode setting might not be able to set the correct resolution, resulting in a blank monitor screen ("There is no signal coming from your computer.").
