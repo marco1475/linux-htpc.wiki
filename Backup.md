@@ -1,0 +1,19 @@
+Partitioning table
+
+Disk /dev/sda: 111.8GiB
+
+Device      Start       End   Sectors Size Type
+/dev/sda1    2048   2099199   2097152   1G EFI System
+/dev/sda2 2099200 127928319 125829120  60G Linux filesystem
+
+Disk /dev/sdb: 3.7TiB
+
+Device    Start        End    Sectors Size Type
+/dev/sdb1  2048 7813832334 7813830287 3.7T Linux RAID
+
+Disk /dev/sdc: 3.7TiB
+
+Device    Start        End    Sectors Size Type
+/dev/sdc1  2048 7813832334 7813830287 3.7T Linux RAID
+
+Disk /dev/md127: 3.7TiB
