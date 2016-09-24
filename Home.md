@@ -1,7 +1,33 @@
-#Linux HTPC Wiki
-
 This Wiki contains all information (instructions, command snippets, and files) necessary to set up a Linux HTPC.
 
 0. [Prerequisites](Prerequisites)
-1. Installing the Operating System
-2. Encrypting the Data Drivers
+
+#Installing the Operating System
+
+##Getting to the Virtual Console
+
+0. Ensure that USB devices have a higher boot priority than the internal hard drive.
+    - When you see the ASRock boot screen, hit F2 to enter the *UEFI Setup*.
+    - On the *Boot* tab ensure the following `Boot Option Priorities`:
+        1. `USB: <name of flash drive>`
+        2. `UEFI: <name of flash drive>`
+        3. `Linux Boot Manager` (if available)
+        4. `AHCI P0: <name of internal disk>`
+    - Note that putting `UEFI:` before `USB:` will spare you having to select the UEFI boot method from the *Easy2Boot CSM Menu*, but it will also prevent you from swapping bootable images (i.e. going back to the *Easy2Boot Main Menu*).
+1. Plug in the bootable flash drive and restart the machine.
+2. In the *Easy2Boot Main Menu* select the Arch Linux image, hit `Enter` and confirm overwriting the MBR.
+3. In the *Easy2Boot CSM Menu* select entry `4 Clover 64-bit UEFI Boot Menu (USB 2.0 ports only)` and hit `Enter`.
+    - If your bootable flash drive is plugged into a non-USB 2.0 port you will have to:
+        1. Reboot the machine.
+        2. When you see the ASRock screen, hit F11 to enter the *Boot Menu*.
+        3. Select `UEFI: <name of flash drive>` as the boot option.
+    - Trying to boot the Arch UEFI boot image in MBR mode will result in the following Syslinux error message:
+        > Unknown keyword in configuration file: PATH
+        > boot/syslinux/whichsys.c32: not a COM32R image
+4. In the *Clover 64-bit UEFI Boot Menu* select `Boot UEFI external from EASY2BOOT`.
+5. In the *Arch Linux Boot Menu* select `Arch Linux archiso x86_64 UEFI USB`.
+    - If you have a 4K screen the default Linux kernel mode setting might not be able to set the correct resolution, resulting in a blank monitor screen ("There is no signal coming from your computer.").
+    - To override Linux kernel mode setting:
+        1. With `Arch Linux archiso x86_64 UEFI USB` selected hi `e`.
+        2. Add `nomodesetting` to the end of the command-line seting that appeared on the screen and hit `Enter`.
+6. You are now logged in as `root` on the virtual console of the Arch Linux installation medium.
