@@ -89,3 +89,6 @@ This Wiki contains all information (instructions, command snippets, and files) n
         mkfs.fat -F32 /dev/sda1
         
 2. The root partition will be formatted as `ext4`:
+        
+        mkfs.ext4 /dev/sda2
+        
