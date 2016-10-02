@@ -100,3 +100,17 @@ This Wiki contains all information (instructions, command snippets, and files) n
         |-sda1 0F94-8C6B
         |-sda2 d94e2b90-94a8-4128-88c6-721e8bf38e1a
         
+##Encrypting the System Disk
+
+1. Encrypt the `root` partition using `dm-crypt`:
+        
+        cryptsetup -s 512 luksFormat /dev/sda2
+        
+    1. Type `YES` when prompted for confirmation that all data on `/dev/sda2` will be overwritten.
+    2. Enter the passphrase that will unlock the partition (hint: full+server+partition) and verify it.
+2. Open the encrypted partition:
+        
+        cryptsetup open --type luks /dev/sda2 cryptroot
+        
+    - The encrypted partition can now be accessed through`/dev/mapper/cryptroot`.
+    - Note that the UUID of the partition has changed to `5b7b23e3-e20d-43c6-bf9a-9b9aa7b04b62`.
