@@ -113,4 +113,9 @@ This Wiki contains all information (instructions, command snippets, and files) n
         cryptsetup open --type luks /dev/sda2 cryptroot
         
     - The encrypted partition can now be accessed through`/dev/mapper/cryptroot`.
-    - Note that the UUID of the partition has changed to `5b7b23e3-e20d-43c6-bf9a-9b9aa7b04b62`.
+    - Note that the UUID of the "outer" partition has changed to `5b7b23e3-e20d-43c6-bf9a-9b9aa7b04b62`.
+3. Format the encrypted partition:
+        
+        mkfs.ext4 /dev/mapper/cryptroot
+        
+    - The UUID of the "inner" partition is `85e7387f-7a87-4b50-95d3-a793c086e33f`.
