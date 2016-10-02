@@ -57,6 +57,8 @@ This Wiki contains all information (instructions, command snippets, and files) n
 
 ##Partitioning the System Disk
 
+**Note that partitions should start on a clean 1 MiB boundary so that block size of the file system aligns with the block size of the SSD.**
+
 1. Start the `gdisk` partitioning utility:
         
         gdisk /dev/sda
