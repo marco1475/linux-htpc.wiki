@@ -10,3 +10,8 @@
 - To check on the progress of `dd`, run the following command **in a separate terminal**:
         
         kill -USR1 $(pgrep dd)
+
+#Getting the UUIDs of Partitions
+    
+    lsblk -no name,uuid
+    
