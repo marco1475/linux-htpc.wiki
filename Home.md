@@ -46,7 +46,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
 2. Verify the internet connection:
     - Ping `archlinux.org` where you'll be downloading packages from; if you get no timeouts you are connected to the internet.
             
-            ping -c archlinux.org
+            ping -c 3 archlinux.org
             
 3. Update the system clock:
     - Synchronize the CPU's clock over the internet via NTP.
