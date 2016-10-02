@@ -94,3 +94,9 @@ This Wiki contains all information (instructions, command snippets, and files) n
         
         mkfs.ext4 /dev/sda2
         
+3. Write down the UUIDs of the newly-formatted partitions:
+        
+       sda
+       |-sda1 0F94-8C6B
+       |-sda2 d94e2b90-94a8-4128-88c6-721e8bf38e1a
+       
