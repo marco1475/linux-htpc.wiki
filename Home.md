@@ -32,7 +32,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
 5. In the *Arch Linux Boot Menu* select `Arch Linux archiso x86_64 UEFI USB`.
     - If you have a 4K screen the default Linux kernel mode setting might not be able to set the correct resolution, resulting in a blank monitor screen ("There is no signal coming from your computer.").
     - To override Linux kernel mode setting:
-        1. With `Arch Linux archiso x86_64 UEFI USB` selected hi `e`.
+        1. With `Arch Linux archiso x86_64 UEFI USB` selected hit `e`.
         2. Add `nomodesetting` to the end of the command-line setting that appeared on the screen and hit `Enter`.
 6. You are now logged in as `root` in the virtual console of the Arch Linux installation.
 
