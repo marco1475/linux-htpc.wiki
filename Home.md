@@ -124,6 +124,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
         cryptsetup close cryptroot
         
     - The UUID of `/dev/sda2` is now back to `5b7b23e3-e20d-43c6-bf9a-9b9aa7b04b62`.
+  
 
     
     sda
