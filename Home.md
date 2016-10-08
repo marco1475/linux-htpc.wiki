@@ -64,7 +64,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
         gdisk /dev/sda
         
     - If there are any partitions present remove them by creating a new, empty GUID partition table (`o`).
-2. Create a new EFI system partition (EPS).
+2. Create a new EFI system partition.
     1. Press `n` and hit `Enter` to create a new partition.
     2. Press `Enter` to accept the default partition number (in this case 1).
     3. Press `Enter` again to accept the default first sector (in this case 2048).
@@ -110,7 +110,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
         
         cryptsetup open --type luks /dev/sda2 cryptroot
         
-    - The encrypted partition can now be accessed through`/dev/mapper/cryptroot`.
+    - The encrypted partition can now be accessed through `/dev/mapper/cryptroot`.
 3. Format the encrypted partition:
         
         mkfs.ext4 /dev/mapper/cryptroot
@@ -124,3 +124,25 @@ This Wiki contains all information (instructions, command snippets, and files) n
         
         cryptsetup close cryptroot
         
+##Mounting the System Disk
+
+1. Open the encrypted partition:
+        
+        cryptsetup open --type luks /dev/sda2 cryptroot
+        
+2. Mount the `root` partition:
+        
+        mount /dev/mapper/cryptroot /mnt
+        
+3. Make a new directory for the EFI System Partition and mount it:
+        
+        mkdir /mnt/esp
+        mount /dev/sda1 /mnt/esp
+        
+4. Create the EFI directory structure and bind-mount `boot` to it:
+        
+        mkdir /mnt/boot
+        mkdir -p /mnt/esp/EFI/arch
+        mount --bind /mnt/esp/EFI/arch /mnt/boot
+        
+    - `genfstab` will use this structure to generate `/etc/fstab` for us.
