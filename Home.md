@@ -96,9 +96,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
         
 3. Write down the UUIDs of the newly-formatted partitions:
         
-        sda
-        |-sda1 0F94-8C6B
-        |-sda2 d94e2b90-94a8-4128-88c6-721e8bf38e1a
+        lsblk -no name,uuid
         
 ##Encrypting the System Disk
 
@@ -113,22 +111,16 @@ This Wiki contains all information (instructions, command snippets, and files) n
         cryptsetup open --type luks /dev/sda2 cryptroot
         
     - The encrypted partition can now be accessed through`/dev/mapper/cryptroot`.
-    - Note that the UUID of the "outer" partition has changed to `5b7b23e3-e20d-43c6-bf9a-9b9aa7b04b62`.
 3. Format the encrypted partition:
         
         mkfs.ext4 /dev/mapper/cryptroot
         
-    - The UUID of the "inner" partition is `85e7387f-7a87-4b50-95d3-a793c086e33f`.
-4. Close the partition:
+4. Write down the UUIDs of the newly-encrypted and formatted partitions.
+        
+        lsblk -no name,uuid
+        
+    - Note that the encrypted partition has a different UUID locked vs. unlocked.
+5. Close the partition:
         
         cryptsetup close cryptroot
         
-    - The UUID of `/dev/sda2` is now back to `5b7b23e3-e20d-43c6-bf9a-9b9aa7b04b62`.
-  
-
-    
-    sda
-    |-sda1        0F94-8C6B
-    |-sda2        5b7b23e3-e20d-43c6-bf9a-9b9aa7b04b62
-      |-cryptroot 85e7387f-7a87-4b50-95d3-a793c086e33f
-    
