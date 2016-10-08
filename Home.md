@@ -174,4 +174,33 @@ This Wiki contains all information (instructions, command snippets, and files) n
               
             tmpfs    /tmp    tmpfs    defaults,noatime,mode=1777    0    0
             
+    - **TODO: Copy /etc/fastab to Backup.**
 3. Change root into the new system:
+        
+        arch-chroot /mnt
+        
+4. Setup the system clock:
+        
+        ln -s /usr/share/zoneinfo/US/Eastern /etc/localtime
+        hwclock --systohc
+        
+5. Uncomment `en_US.UTF-8 UTF-8` in `/etc/locale.gen` and generate locales with:
+        
+        locale-gen
+        
+6. Set the `LANG` variable accordingly in `/etc/locale.conf`:
+        
+        LANG=en_US.UTF-8
+        
+    **TODO: Copy /etc/locale.conf to Backup.**
+7. Set the host name
+    1. Create the `/etc/hostname` file and add:
+            
+            babylon5
+            
+    2. Edit the `/etc/hosts` file and add:
+            
+            127.0.0.1    babylon5.localdomain    babylon5
+            
+        - Make sure to keep the existing `localhost` entries.
+8. Configure network?
