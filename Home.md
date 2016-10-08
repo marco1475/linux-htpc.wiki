@@ -146,3 +146,20 @@ This Wiki contains all information (instructions, command snippets, and files) n
         mount --bind /mnt/esp/EFI/arch /mnt/boot
         
     - `genfstab` will use this structure to generate `/etc/fstab` for us.
+
+##Install the System
+
+1. Before installing the system sort the `mirrorlist` according to each server's latency:
+    1. Backup the existing `mirrorlist` file:
+            
+            cp /etc/pacman.d/mirrorlist /etc/pacman.d/mirrorlist.backup
+            
+    2. Rank the mirrors and keep the six fastest in the `mirrorlist`:
+            
+            rankmirrors -n 6 /etc/pacman.d/mirrorlist.backup > /etc/pacman.d/mirrorlist
+            
+2. Install the system using `pacstrap`:
+        
+        pacstrap /mnt base base-devel efibootmgr vim
+        
+##Configure the System
