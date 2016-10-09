@@ -230,8 +230,8 @@ This Wiki contains all information (instructions, command snippets, and files) n
 2. Create a boot configuration file `/esp/loader/entries/arch.conf`:
         
         title    Arch Linux
-        linux    /vmlinuz-linux
-        initrd   /initramfs-linux.img
+        linux    /EFI/arch/vmlinuz-linux
+        initrd   /EFI/arch/initramfs-linux.img
         options  cryptdevice=/dev/sda2:cryptroot:allow-discards root=/dev/mapper/cryptroot rw nomodesetting
         
 3. Edit `/esp/loader/loader.conf` the loader configuration file to point to the boot configuration file:
