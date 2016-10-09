@@ -262,5 +262,6 @@ This Wiki contains all information (instructions, command snippets, and files) n
 
 ##After Install
 
-- intel microcodes
+- intel microcodes (https://wiki.archlinux.org/index.php/Microcode#Enabling_Intel_microcode_updates)
 - i915 graphics
+- PARTUUID in /esp/EFI/loader/entries/arch.conf (https://wiki.archlinux.org/index.php/Persistent_block_device_naming)
