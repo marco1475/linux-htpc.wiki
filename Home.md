@@ -204,3 +204,18 @@ This Wiki contains all information (instructions, command snippets, and files) n
             
         - Make sure to keep the existing `localhost` entries.
 8. Configure network?
+9. Generate the initial ramdisk:
+    1. Edit the `/etc/mkinitcpio.conf` file:
+            
+            MODULES="vfat ext4 i915"
+            HOOKS="base udev keyboard autodetect modconf block encrypt filesystems fsck"
+            
+    2. Generate the `initrd` image:
+            
+            mkinitcpio -p linux
+            
+10. Set the `root` password:
+        
+        passwd
+        
+##Configure the Bootloader
