@@ -240,6 +240,26 @@ This Wiki contains all information (instructions, command snippets, and files) n
         timeout 15
         editor  0
         
+##Reboot into the New System
+
+1. Exit the `chroot`ed system:
+        
+        exit
+        
+2. Unmount all partitions:
+        
+        umount -R /mnt
+        
+3. Close the encrypted partition:
+        
+        cryptsetup close cryptroot
+        
+4. Restart the machine:
+        
+        reboot
+        
+    - Don't forget to remove the bootable USB drive.
+
 ##After Install
 
 - intel microcodes
