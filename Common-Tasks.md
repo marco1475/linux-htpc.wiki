@@ -15,6 +15,14 @@
     
     lsblk -no name,uuid
     
+#Open and Closing an Encrypted Partition (with LUKS)
+
+    cryptsetup open --type luks /dev/sdaX <dev-mapper-name>
+    
+- The partition appears under `/dev/mapper/<dev-mapper-name>`
+    
+    cryptsetup close <dev-mapper-name>
+    
 #Updating `systemd-boot`
 
 - `systemd-boot` assumes the EFI System Partition is mounted on `/boot`, which is not true in our case (it's on `/esp` and `/boot` is `mount`-bound to `/boot`.
