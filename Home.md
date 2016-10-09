@@ -212,7 +212,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
             MODULES="vfat ext4 i915"
             HOOKS="base udev keyboard autodetect modconf block encrypt filesystems fsck"
             
-        - *TODO: Copy the file to Backup.**
+        - **TODO: Copy the file to Backup.**
     2. Generate the `initrd` image:
             
             mkinitcpio -p linux
