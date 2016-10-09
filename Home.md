@@ -232,7 +232,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
         title    Arch Linux
         linux    /vmlinuz-linux
         initrd   /initramfs-linux.img
-        options  cryptdevice=/dev/sda2:cryptroot root=/dev/mapper/cryptroot rw nomodesetting
+        options  cryptdevice=/dev/sda2:cryptroot:allow-discards root=/dev/mapper/cryptroot rw nomodesetting
         
 3. Edit `/esp/loader/loader.conf` the loader configuration file to point to the boot configuration file:
         
