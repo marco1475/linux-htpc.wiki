@@ -174,6 +174,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
               
             tmpfs    /tmp    tmpfs    defaults,noatime,mode=1777    0    0
             
+    - **TODO: Should we mount /esp?**
     - **TODO: Copy /etc/fastab to Backup.**
 3. Change root into the new system:
         
@@ -203,6 +204,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
             127.0.0.1    babylon5.localdomain    babylon5
             
         - Make sure to keep the existing `localhost` entries.
+    - **TODO: Copy the files to Backup.**
 8. Configure network?
 9. Generate the initial ramdisk:
     1. Edit the `/etc/mkinitcpio.conf` file:
@@ -210,6 +212,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
             MODULES="vfat ext4 i915"
             HOOKS="base udev keyboard autodetect modconf block encrypt filesystems fsck"
             
+        - *TODO: Copy the file to Backup.**
     2. Generate the `initrd` image:
             
             mkinitcpio -p linux
@@ -219,3 +222,9 @@ This Wiki contains all information (instructions, command snippets, and files) n
         passwd
         
 ##Configure the Bootloader
+
+1. Install `systemd-boot` to provide a boot menu at startup:
+        
+        bootctl --path=/esp install
+        
+2. 
