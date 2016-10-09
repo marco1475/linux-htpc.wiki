@@ -240,3 +240,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
         timeout 15
         editor  0
         
+##After Install
+
+- intel microcodes
+- i915 graphics
