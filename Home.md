@@ -255,7 +255,11 @@ This Wiki contains all information (instructions, command snippets, and files) n
         
         pacman -S intel-ucode
         
-11. Generate the initial ramdisk:
+11. Install the Intel GPU driver:
+        
+        pacman -S xf86-video-intel
+        
+12. Generate the initial ramdisk:
     1. Edit the `/etc/mkinitcpio.conf` file:
             
             MODULES="vfat ext4 i915"
@@ -282,6 +286,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
         
     - Get the `PARTUUID` by executing `ls -l /dev/disk/by-partuuid/`.
     - Note that the `intel-ucode.img` **must** be the first `initrd` entry.
+    - `nomodesetting` is only necessary with UHD+ displays.
 3. Edit `/esp/loader/loader.conf` the loader configuration file to point to the boot configuration file:
         
         default arch
