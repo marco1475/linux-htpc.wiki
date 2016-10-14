@@ -4,4 +4,12 @@ This Wiki contains all information (instructions, command snippets, and files) n
 1. [Installation](Installation)
 9. [Common Tasks](Common Tasks)
 
-#Configuing the System
+#Configuring the System
+
+##Creating the RAID1 Disk Array
+
+1. Install `gptfdisk` and `mdadm`:
+        
+        pacman -S gptfdisk mdadm
+        
+2. Partition the disks:
