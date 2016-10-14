@@ -212,7 +212,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
 9. Configure the network:
     1. Get the list of current device names:
         
-        ls /sys/class/net
+            ls /sys/class/net
         
     2. Change the device name from `enp2s0` to `net0`:
         1. Get the `MAC` address of the network card:
