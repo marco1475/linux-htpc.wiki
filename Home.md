@@ -209,7 +209,27 @@ This Wiki contains all information (instructions, command snippets, and files) n
         
         passwd
         
-9. Configure the network:
+9. Configure swapping:
+    1. Create a swap file:
+            
+            fallocate -l 4G /swapfile
+            
+    2. Set the right permissions:
+            
+            chmod 600 /swapfile
+            
+    3. Format the file to swap:
+            
+            mkswap /swapfile
+            
+    4. Activate the swap file:
+            
+            swapon /swapfile
+            
+    5. Edit `/etc/fstab` to include the swap file:
+            
+            UUID=2914ce65-16cf-40b9-a03f-8727b10b3637 none swap defaults 0 0
+10. Configure the network:
     1. Get the list of current device names:
         
             ls /sys/class/net
@@ -251,15 +271,15 @@ This Wiki contains all information (instructions, command snippets, and files) n
             nameserver 8.8.8.8
             nameserver 8.8.4.4
             
-10. Install Intel micro-codes:
+11. Install Intel micro-codes:
         
         pacman -S intel-ucode
         
-11. Install the Intel GPU driver:
+12. Install the Intel GPU driver:
         
         pacman -S xf86-video-intel
         
-12. Generate the initial ramdisk:
+13. Generate the initial ramdisk:
     1. Edit the `/etc/mkinitcpio.conf` file:
             
             MODULES="vfat ext4 i915"
@@ -312,8 +332,3 @@ This Wiki contains all information (instructions, command snippets, and files) n
         reboot
         
     - Don't forget to remove the bootable USB drive.
-
-##After Install
-
-- i915 graphics
-- Swap file (https://wiki.archlinux.org/index.php/Swap#Swap_file)
