@@ -11,10 +11,17 @@
         
         kill -USR1 $(pgrep dd)
 
-#Getting the UUIDs of Partitions
-    
-    lsblk -no name,uuid
-    
+#Getting the Unique Identifiers
+    - `UUID`s:
+        
+        lsblk -no name,uuid
+        ls -l /dev/disk/by-uuid/
+        
+    - `PARTUUID`s:
+        
+        lsblk -no name,partuuid
+        ls -l /dev/disk/by-partuuid/
+        
 #Open and Closing an Encrypted Partition (with LUKS)
 
     cryptsetup open --type luks /dev/sdaX <dev-mapper-name>
