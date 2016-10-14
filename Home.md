@@ -170,7 +170,8 @@ This Wiki contains all information (instructions, command snippets, and files) n
         
 2. Fix-up the `fstab` file:
     1. Change `relatime` on all non-boot partitions to `noatime` to reduce wear on the SSD.
-    2. Make `/tmp` a ramdisk:
+    2. Change the bind-mount target from `/mnt/esp/EFI/arch` to `/esp/EFI/arch`.
+    3. Make `/tmp` a ramdisk:
               
             tmpfs    /tmp    tmpfs    defaults,noatime,mode=1777    0    0
             
