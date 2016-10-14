@@ -174,7 +174,6 @@ This Wiki contains all information (instructions, command snippets, and files) n
               
             tmpfs    /tmp    tmpfs    defaults,noatime,mode=1777    0    0
             
-    - **TODO: Should we mount /esp?**
     - **TODO: Copy /etc/fastab to Backup.**
 3. Change root into the new system:
         
@@ -232,8 +231,9 @@ This Wiki contains all information (instructions, command snippets, and files) n
         title    Arch Linux
         linux    /EFI/arch/vmlinuz-linux
         initrd   /EFI/arch/initramfs-linux.img
-        options  cryptdevice=/dev/sda2:cryptroot:allow-discards root=/dev/mapper/cryptroot rw nomodesetting
+        options cryptdevice=PARTUUID=5f95d9a8-1f7e-4459-b849-b7a702d155a4:cryptroot root=/dev/mapper/cryptroot rw nomodesetting
         
+    - Get the `PARTUUID` by executing `ls -l /dev/disk/by-partuuid/`.
 3. Edit `/esp/loader/loader.conf` the loader configuration file to point to the boot configuration file:
         
         default arch
@@ -264,8 +264,4 @@ This Wiki contains all information (instructions, command snippets, and files) n
 
 - intel microcodes (https://wiki.archlinux.org/index.php/Microcode#Enabling_Intel_microcode_updates)
 - i915 graphics
-- PARTUUID in /esp/loader/entries/arch.conf (https://wiki.archlinux.org/index.php/Persistent_block_device_naming)
-        
-        options cryptdevice=PARTUUID=5f95d9a8-1f7e-4459-b849-b7a702d155a4:cryptroot root=/dev/mapper/cryptroot rw
-         
 - Swap file (https://wiki.archlinux.org/index.php/Swap#Swap_file)
