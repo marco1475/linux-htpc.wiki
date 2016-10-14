@@ -228,7 +228,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
             
     5. Edit `/etc/fstab` to include the swap file:
             
-            UUID=2914ce65-16cf-40b9-a03f-8727b10b3637 none swap defaults 0 0
+            /swapfile    none    swap    defaults    0    0
 10. Configure the network:
     1. Get the list of current device names:
         
