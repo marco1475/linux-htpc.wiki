@@ -12,12 +12,12 @@
         kill -USR1 $(pgrep dd)
 
 #Getting the Unique Identifiers
-    - `UUID`s:
+- `UUID`s:
         
         lsblk -no name,uuid
         ls -l /dev/disk/by-uuid/
         
-    - `PARTUUID`s:
+- `PARTUUID`s:
         
         lsblk -no name,partuuid
         ls -l /dev/disk/by-partuuid/
