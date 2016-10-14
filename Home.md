@@ -310,6 +310,5 @@ This Wiki contains all information (instructions, command snippets, and files) n
 
 ##After Install
 
-- intel microcodes (https://wiki.archlinux.org/index.php/Microcode#Enabling_Intel_microcode_updates)
 - i915 graphics
 - Swap file (https://wiki.archlinux.org/index.php/Swap#Swap_file)
