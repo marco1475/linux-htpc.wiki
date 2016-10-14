@@ -164,7 +164,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
         
 ##Configure the System
 
-1. Generate an `fstab` file from the mounted partitions using UUIDs:
+1. Generate an `fstab` file from the mounted partitions using `UUID`s:
         
         genfstab -U /mnt >> /mnt/etc/fstab
         
@@ -174,7 +174,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
               
             tmpfs    /tmp    tmpfs    defaults,noatime,mode=1777    0    0
             
-    - **TODO: Copy /etc/fastab to Backup.**
+    - **TODO: Copy /etc/fstab to Backup.**
 3. Change root into the new system:
         
         arch-chroot /mnt
@@ -204,8 +204,57 @@ This Wiki contains all information (instructions, command snippets, and files) n
             
         - Make sure to keep the existing `localhost` entries.
     - **TODO: Copy the files to Backup.**
-8. Configure network?
-9. Generate the initial ramdisk:
+8. Set the `root` password:
+        
+        passwd
+        
+9. Configure the network:
+    1. Get the list of current device names:
+        
+        ls /sys/class/net
+        
+    2. Change the device name from `enp2s0` to `net0`:
+        1. Get the `MAC` address of the network card:
+                
+                cat /sys/class/net/enp2s0/address
+                
+        2. Add the `MAC` address to a `udev` rule in `/etc/udev/rules.d/10-network.rules`:
+                
+                SUBSYSTEM=="net", ACTION=="add", ATTR{address}=="bc:5f:f4:bd:cb:dd", NAME="net0"
+                
+    3. Ensure that `systemd-networkd` will be started on boot:
+            
+            systemctl enable systemd-networkd.service
+            systemctl enable systemd-resolved.service
+            
+    4. Add the `/etc/systemd/network/wired.network` configuration file:
+            
+            [Match]
+            Name=net0
+            
+            [Network]
+            Address=192.168.1.2/24
+            Gateway=192.168.1.1
+            
+    5. Add DNS to the `/etc/resolv.conf` file:
+            
+            #OpenNIC
+            nameserver 45.32.215.96
+            nameserver 96.90.175.167
+            
+            #OpenDNS
+            nameserver 208.67.222.222
+            nameserver 208.67.220.220
+            
+            #Google DNS
+            nameserver 8.8.8.8
+            nameserver 8.8.4.4
+            
+10. Install Intel micro-codes:
+        
+        pacman -S intel-ucode
+        
+11. Generate the initial ramdisk:
     1. Edit the `/etc/mkinitcpio.conf` file:
             
             MODULES="vfat ext4 i915"
@@ -216,10 +265,6 @@ This Wiki contains all information (instructions, command snippets, and files) n
             
             mkinitcpio -p linux
             
-10. Set the `root` password:
-        
-        passwd
-        
 ##Configure the Bootloader
 
 1. Install `systemd-boot` to provide a boot menu at startup:
