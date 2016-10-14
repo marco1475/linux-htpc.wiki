@@ -259,15 +259,15 @@ This Wiki contains all information (instructions, command snippets, and files) n
             
     5. Add DNS to the `/etc/resolv.conf` file:
             
-            #OpenNIC
+            # OpenNIC
             nameserver 45.32.215.96
             nameserver 96.90.175.167
             
-            #OpenDNS
+            # OpenDNS
             nameserver 208.67.222.222
             nameserver 208.67.220.220
             
-            #Google DNS
+            # Google DNS
             nameserver 8.8.8.8
             nameserver 8.8.4.4
             
