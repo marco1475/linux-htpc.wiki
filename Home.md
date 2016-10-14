@@ -46,3 +46,22 @@ This Wiki contains all information (instructions, command snippets, and files) n
                  1           2048   7813832334 3.6 TiB FD00 Linux RAID
             
     4. Press `w` to write the partition table to disk.
+4. Create the RAID array:
+        
+        mdadm --create --verbose --level=1 --metadata=1.2 --raid-devices=2 /dev/md0 /dev/sdb1 /dev/sdc1
+        
+    - `mdadm` output:
+            
+            mdadm: size set to 3906784064K
+            mdadm: automatically enabling write-intent bitmap on large array
+            mdadm: array /dev/md0 started.
+            
+    - While the RAID array is being built you can check on its progress by calling `cat /proc/mdstat`:
+            
+            md0 : active raid1 sdc1[1] sdb1[0]
+                  3906784064 blocks super 1.2 [2/2] [UU]
+                  [>....................]  resync = 0.2% (11688832/3906784064) finish=459.0min speed=141432K/sec
+                  bitmap: 30/30 pages [120KB], 65536KB chunk
+            
+            unused devices: <none>
+            
