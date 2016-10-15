@@ -42,3 +42,7 @@
         
         bootctl --path=/esp update
         
+#Reading Boot Messages
+    
+    journalctl -b
+    
