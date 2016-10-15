@@ -2,6 +2,11 @@
 
 `Shift` + `PgUp` or `PgDn` will scroll through the console log.
 
+#Writing vs. Appending to a File
+
+- `>` writes to (i.e. overwrites) a file
+- `>>` appends to a file
+
 #Securely wiping a disk
 
     dd if=/dev/urandom of=/dev/sdX bs=512
