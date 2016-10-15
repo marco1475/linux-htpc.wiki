@@ -71,6 +71,7 @@
             MAILADDR marco1475@gmail.com
             
         - Note that you have to have a [E-mail Forwarder](e-mail forwarder) set up.
+        - Note that without the `MAILADDR` entry the `mdmonitor` service will fail at startup.
 6. Assemble the RAID array:
         
         mdadm --assemble --scan
