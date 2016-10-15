@@ -124,7 +124,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
         
         cryptsetup open --type luks /dev/md0 cryptdata
         
-2. Get the `UUID` of `/dev/md0` and `cryptdata` by executing either of these commands:
+2. Get the `UUID` of `/dev/md0` by executing either of these commands:
         
         lsblk -no name,uuid
         ls -l /dev/disk/by-uuid/
@@ -137,8 +137,9 @@ This Wiki contains all information (instructions, command snippets, and files) n
     - Use `/dev/md0`'s `UUID` here. 
 4. Edit the `/etc/fstab` file to mount the opened partition:
         
-        <file system>                                <dir>    <type>    <options>                     <dump>    <pass>
+        <file system>               <dir>    <type>    <options>                     <dump>    <pass>
         # /dev/mapper/cryptdata
-        UUID=852261b8-71c3-470f-a515-288d0b801c7e    /data    ext4      defaults,errors=remount-ro    0         2
+        /dev/mapper/cryptdata       /data    ext4      defaults,errors=remount-ro    0         2
         
-    - Use `/dev/mapper/cryptdata`'s `UUID` here.
+    - Since `/dev/mapper/cryptdata` already is the result of a unique partition mapping, there is no need to specify an `UUID` for it.
+    - If you use `/dev/mapper/cryptdata`'s `UUID` you might get error messages about failed unmounts during shutdown.
