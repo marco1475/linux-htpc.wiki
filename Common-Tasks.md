@@ -43,6 +43,21 @@
         bootctl --path=/esp update
         
 #Reading Boot Messages
+
+- The logs can be accessed through:
     
     journalctl -b
     
+- Boot messages are cleared because:
+    1. The kernel parameters at boot have the `quiet` flag set.
+        - To fix this, remove the `quiet` flag from `/esp/loader/entries/arch.conf`'s `options` line.
+    2. Late KMS boot messages override the previous output.
+        - There is no way to fix this.
+    2. `getty@tty1` service does not pass the `--noclear` flag to agetty.
+        - Arch sets this flag by default.
+    3. `systemd` clears the screen before showing the login prompt.
+        - To fix this, create `/etc/systemd/system/getty@tty1.service.d/noclear.conf` to override only `TTYVTDisallocate` for agetty on `TTY1` and leave the global service file `/usr/lib/systemd/system/getty@.service` untouched.
+                
+                [Service]
+                TTYVTDisallocate=no
+                
