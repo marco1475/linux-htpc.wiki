@@ -65,3 +65,21 @@ This Wiki contains all information (instructions, command snippets, and files) n
             
             unused devices: <none>
             
+5. Update the `mdadm.conf` configuration file:
+    1. Append the output of `mdadm --scan` to `/etc/mdadm.conf`:
+            
+            mdadm --detail --scan >> /etc/mdadm.conf
+            
+    2. Re-arrange the `/etc/mdadm.conf` file so that the added line (below) is where it logically belongs:
+            
+            ARRAY /dev/md0 metadata=1.2 name=babylon5:0 UUID=e0c4f855:ecd99159:bb5eef15:87b57366
+            
+6. Assemble the RAID array:
+        
+        mdadm --assemble --scan
+        
+7. Format the RAID filesystem:
+        
+        mkfs.ext4 /dev/md0
+        
+    - You don't need to worry about chunk size or stripe width, because this is a RAID1 array. 
