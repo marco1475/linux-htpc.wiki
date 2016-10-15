@@ -82,4 +82,14 @@ This Wiki contains all information (instructions, command snippets, and files) n
         
         mkfs.ext4 /dev/md0
         
-    - You don't need to worry about chunk size or stripe width, because this is a RAID1 array. 
+    - You don't need to worry about chunk size or stripe width, because this is a RAID1 array.
+8. Ensure the RAID array gets built on boot:
+    1. Add the `mdadm_udev` hook to `/etc/mkinitcpio.conf`'s `HOOKS` section:
+            
+            HOOKS="base udev keyboard autodetect modconf block mdadm_udev keymap encrypt filesystems fsck"
+            
+    2. Regenerate the `initramfs` image:
+            
+            mkinitcpio -p linux
+            
+##Encrypting the RAID1 Disk Array
