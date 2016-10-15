@@ -66,6 +66,11 @@
             
             ARRAY /dev/md0 metadata=1.2 name=babylon5:0 UUID=e0c4f855:ecd99159:bb5eef15:87b57366
             
+    3. Add an e-mail address to `/etc/mdadm.conf` so you will be notified if something goes wrong:
+            
+            MAILADDR marco1475@gmail.com
+            
+        - Note that you have to have a [E-mail Forwarder](e-mail forwarder) set up.
 6. Assemble the RAID array:
         
         mdadm --assemble --scan
