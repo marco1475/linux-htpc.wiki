@@ -93,3 +93,27 @@ This Wiki contains all information (instructions, command snippets, and files) n
             mkinitcpio -p linux
             
 ##Encrypting the RAID1 Disk Array
+
+1. Encrypt the `/dev/md0` partition using `dm-crypt`:
+        
+        cryptsetup -s 512 luksFormat /dev/md0
+        
+    1. Type `YES` when prompted for confirmation that all data on `/dev/md0` will be overwritten.
+    2. Enter the passphrase that will unlock the partition (hint: full+server+partition) and verify it.
+2. Open the encrypted partition:
+        
+        cryptsetup open --type luks /dev/md0 cryptdata
+        
+    - The encrypted partition can now be accessed through `/dev/mapper/cryptdata`.
+3. Format the encrypted partition:
+        
+        mkfs.ext4 /dev/mapper/cryptdata
+        
+4. Write down the UUIDs of the newly-encrypted and formatted partitions.
+        
+        lsblk -no name,uuid
+        
+    - Note that the encrypted partition has a different UUID locked vs. unlocked.
+5. Close the partition:
+        
+        cryptsetup close cryptdata
