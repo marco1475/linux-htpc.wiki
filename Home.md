@@ -43,8 +43,17 @@ This Wiki contains all information (instructions, command snippets, and files) n
         # Aliases
         aliases /etc/aliases
         
+    - Set the correct file permissions for `/etc/msmtprc`, otherwise `msmtp` will fail:
+            
+            chmod 600 /etc/msmtprc
+            
+    - To be able to use GMail's SMTP server you need to allow "Less Secure Apps" in `Settings` > `Security`.
 3. Create the `/etc/aliases` configuration file:
         
         root: marco1475@gmail.com
         marco1475: marco1475@gmail.com
+        
+4. Test the functionality by sending an e-mail:
+        
+        echo "Hello there from Babylon 5 Server." | msmtp -a default marco1475@gmail.com
         
