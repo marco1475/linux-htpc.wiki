@@ -117,3 +117,28 @@ This Wiki contains all information (instructions, command snippets, and files) n
 5. Close the partition:
         
         cryptsetup close cryptdata
+
+6. Ensure that the encrypted partition is opened and mounted at boot:
+    1. Open the encrypted partition:
+            
+            cryptsetup open --type luks /dev/md0 cryptdata
+            
+    2. Get the `UUID` of `/dev/md0` and `cryptdata` by executing either of these commands:
+            
+            lsblk -no name,uuid
+            ls -l /dev/disk/by-uuid/
+            
+    3. Edit the `/etc/crypttab` file to open the encrypted partition:
+            
+            <name>       <device>                                     <password>    <options>
+            cryptdata    UUID=ed10b92a-e474-4844-83c7-9f2511dc8249    none          luks
+            
+        - Use `/dev/md0`'s `UUID` here. 
+    3. Edit the `/etc/fstab` file to mount the opened partition:
+            
+            <file system>                                <dir>    <type>    <options>                     <dump>    <pass>
+            # /dev/mapper/cryptdata
+            UUID=852261b8-71c3-470f-a515-288d0b801c7e    /data    ext4      defaults,errors=remount-ro    0         2
+            
+        - Use `/dev/mapper/cryptdata`'s `UUID` here.
+            
