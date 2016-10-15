@@ -73,7 +73,9 @@
         - Note that you have to have a [E-mail Forwarder](e-mail forwarder) set up.
         - Note that without the `MAILADDR` entry the `mdmonitor` service will fail at startup.
             - Because of an Arch packaging error you might get the error message:
+                    
                     mdmonitor.service: Failed at step EXEC spawning /usr/lib/systemd/scripts/mdadm_env.sh: No such file or directory.
+                    
             - Creating the `/usr/lib/systemd/scripts/mdadm_env.sh` file, making it `chmod +x` and adding `#!/bin/bash` to it makes the error go away.
 6. Assemble the RAID array:
         
