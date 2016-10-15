@@ -25,7 +25,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
         port     587
         from     babylon5server@gmail.com
         user     babylon5server@gmail.com
-        password JRR701k!3n848y10n553rv3r
+        password <password>
         
         # Construct envelope-from addresses of the form "user@oursite.example".
         #auto_from on
