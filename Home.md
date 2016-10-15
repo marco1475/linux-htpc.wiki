@@ -2,6 +2,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
 
 0. [Prerequisites](Prerequisites)
 1. [Installation](Installation)
+2. [Data Disks](Data Disks)
 9. [Common Tasks](Common Tasks)
 
 #Configuring the System
