@@ -44,3 +44,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
         aliases /etc/aliases
         
 3. Create the `/etc/aliases` configuration file:
+        
+        root: marco1475@gmail.com
+        marco1475: marco1475@gmail.com
+        
