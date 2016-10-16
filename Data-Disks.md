@@ -40,7 +40,7 @@
     4. Press `w` to write the partition table to disk.
 4. Create the RAID array:
         
-        mdadm --create --verbose --level=1 --metadata=1.2 --raid-devices=2 /dev/md0 /dev/sdb1 /dev/sdc1
+        mdadm --create --verbose --level=1 --metadata=1.2 --raid-devices=2 --name=raid1_linux /dev/md0 /dev/sdb1 /dev/sdc1
         
     - `mdadm` output:
             
@@ -64,7 +64,7 @@
             
     2. Re-arrange the `/etc/mdadm.conf` file so that the added line (below) is where it logically belongs:
             
-            ARRAY /dev/md0 metadata=1.2 name=babylon5:0 UUID=e0c4f855:ecd99159:bb5eef15:87b57366
+            ARRAY /dev/md0 metadata=1.2 name=babylon5:raid1_data UUID=fe9fce4d:6abcc818:4da7d7fd:882a0be8
             
     3. Add an e-mail address to `/etc/mdadm.conf` so you will be notified if something goes wrong:
             
