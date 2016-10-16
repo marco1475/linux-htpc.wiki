@@ -80,11 +80,11 @@
 
 1. The EFI System Partition must be formatted as `FAT32`:
         
-        mkfs.fat -F32 /dev/sda1
+        mkfs.fat -F32 -L "babylon5:esp" /dev/sda1
         
 2. The root partition will be formatted as `ext4`:
         
-        mkfs.ext4 /dev/sda2
+        mkfs.ext4 -L "babylon5:root" /dev/sda2
         
 3. Write down the UUIDs of the newly-formatted partitions:
         
