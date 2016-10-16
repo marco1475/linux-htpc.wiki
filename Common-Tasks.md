@@ -2,6 +2,10 @@
 
 `Shift` + `PgUp` or `PgDn` will scroll through the console log.
 
+#Determining the Kernel Version
+
+    uname -r
+    
 #Writing vs. Appending to a File
 
 - `>` writes to (i.e. overwrites) a file
