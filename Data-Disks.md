@@ -40,7 +40,7 @@
     4. Press `w` to write the partition table to disk.
 4. Create the RAID array:
         
-        mdadm --create --verbose --level=1 --metadata=1.2 --raid-devices=2 --name=raid1_linux /dev/md0 /dev/sdb1 /dev/sdc1
+        mdadm --create --verbose --level=1 --metadata=1.2 --raid-devices=2 --name=raid1_data /dev/md0 /dev/sdb1 /dev/sdc1
         
     - `mdadm` output:
             
