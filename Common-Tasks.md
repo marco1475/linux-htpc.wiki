@@ -6,6 +6,10 @@
 
     uname -r
     
+#Determining if a Kernel Module is Loaded
+    
+    lsmod | grep <module_name>
+    
 #Writing vs. Appending to a File
 
 - `>` writes to (i.e. overwrites) a file
