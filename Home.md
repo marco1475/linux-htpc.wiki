@@ -54,3 +54,37 @@ This Wiki contains all information (instructions, command snippets, and files) n
             
             systemctl enable smartd.service
             
+#Reporting
+
+1. Copy `compose_email.sh`, `cpu_temperature.sh`, `hdd_temperature.sh`, `raid_check.sh`, `send_interval_email.sh`, `send_timed_email.sh`, and `tmp_usage.sh` to `/usr/local/bin` and make them executable (`chmod +x`).
+2. Create `.service` and `.timer` files in `/etc/systemd/system` for each of the scripts you wish to run repeatedly:
+    - `.service` files:
+        
+        [Unit]
+        Description=<description>
+        
+        [Service]
+        Type=oneshot
+        ExecStart=/usr/local/bin/<script>.sh
+        
+    - `.timer` files:
+        
+        [Unit]
+        Description=<description>
+        
+        [Timer]
+        OnUnitActivateSec=<time> -or- OnCalendar=<time>
+        
+        [Install]
+        WantedBy=timers.target
+        
+3. Notify `systemd` that new services were added:
+        
+        systemctl daemon-reload
+        
+4. Start and enable services using `systemctl`:
+        
+        systemctl start <service_name>.timer
+        systemctl enable <service_name>.timer
+        
+5. You check active timers by calling `systemctl list-timers`.
