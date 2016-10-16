@@ -1,11 +1,11 @@
 #Errors
 
-**Error:** `mdmonitor.service: Failed at step EXEC spawning /usr/lib/systemd/scripts/mdadm_env.sh: No such file or directory.`
-**Explanation:** This error happens because of an Arch packaging error, where `/usr/lib/systemd/scripts/mdadm_env.sh` is not part of the Arch installer.
-**Solution:** Create a dummy `/usr/lib/systemd/scripts/mdadm_env.sh` file containing only `#!/bin/bash` and make it executable (`chmod +x`).
+**Error:** `mdmonitor.service: Failed at step EXEC spawning /usr/lib/systemd/scripts/mdadm_env.sh: No such file or directory.`  
+**Explanation:** This error happens because of an Arch packaging error, where `/usr/lib/systemd/scripts/mdadm_env.sh` is not part of the Arch installer.  
+**Solution:** Create a dummy `/usr/lib/systemd/scripts/mdadm_env.sh` file containing only `#!/bin/bash` and make it executable (`chmod +x`).  
 
-**Error:** `HSW/BDW HD-audio HDMO/DP requires binding with gfx driver`
-**Explanation:** This error is due to either disabled `iGPU Multi-Monitor` setting in BIOS or the `nomodesetting` kernel boot flag.
+**Error:** `HSW/BDW HD-audio HDMO/DP requires binding with gfx driver`  
+**Explanation:** This error is due to either disabled `iGPU Multi-Monitor` setting in BIOS or the `nomodesetting` kernel boot flag.  
 **Solution:** In progress.
 
 #Problems
