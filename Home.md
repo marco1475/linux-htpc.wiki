@@ -65,7 +65,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
         
         [Service]
         Type=oneshot
-        ExecStart=/usr/local/bin/<script>.sh
+        ExecStart=/usr/local/bin/\<script\>.sh
         
     - `.timer` files:
         
