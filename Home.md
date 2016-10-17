@@ -61,7 +61,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
     - `.service` files:
         
         [Unit]
-        Description=<description>
+        Description=\<description\>
         
         [Service]
         Type=oneshot
