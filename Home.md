@@ -70,10 +70,10 @@ This Wiki contains all information (instructions, command snippets, and files) n
     - `.timer` files:
         
         [Unit]
-        Description=<description>
+        Description=\<description\>
         
         [Timer]
-        OnUnitActivateSec=<time> -or- OnCalendar=<time>
+        OnUnitActivateSec=\<time\> -or- OnCalendar=\<time\>
         
         [Install]
         WantedBy=timers.target
