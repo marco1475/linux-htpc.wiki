@@ -15,6 +15,10 @@
 - `>` writes to (i.e. overwrites) a file
 - `>>` appends to a file
 
+#Connecting Using SSH
+    
+    ssh -p port user@server-address
+    
 #Securely wiping a disk
 
     dd if=/dev/urandom of=/dev/sdX bs=512
