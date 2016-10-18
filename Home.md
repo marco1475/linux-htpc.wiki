@@ -15,7 +15,7 @@ SSH: 6622
 MPD Control: 65534  
 MPD Stream: 65535  
 
-#`iptables`
+#iptables
 
 1. Install the `iptables` package:
         
@@ -82,3 +82,14 @@ MPD Stream: 65535
 10. Save the configuration to the configuration file:
         
         iptables-save > /etc/iptables/iptables.rules
+        
+11. Start the `iptables` service:
+        
+        systemctl start iptables.service
+        
+12. Check on the status of the service (`systemctl status iptables.service`) and if it is running correctly, ensure it starts on boot:
+        
+        systemctl enable iptables.service
+        
+#Fail2Ban
+
