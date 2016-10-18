@@ -6,94 +6,79 @@ This Wiki contains all information (instructions, command snippets, and files) n
 3. [E-mail Forwarder](E-mail Forwarder)
 9. [Common Tasks](Common Tasks)
 
-Ports:
-HTTP: 80
-HTTPS: 443
-FTP: 6621
-SSH: 6622
-???: 14183
-MPD Control: 65534
-MPD Stream: 65535
+Ports:  
+HTTP: 80  
+HTTPS: 443  
+FTP: 6621  
+SSH: 6622  
+???: 14183  
+MPD Control: 65534  
+MPD Stream: 65535  
 
-#CPU Monitoring
+#`iptables`
 
-1. Install the `lm_sensors` package:
+1. Install the `iptables` package:
         
-        pacman -S lm_sensors
+        pacman -S iptables
         
-2. Run `sensors-detect` and hit `Enter` to accept all the defaults, which will generate the following `/etc/conf.d/lm_sensors` file:
+2. Make sure you create the `/etc/iptables/iptables.rules` file with an empty configuration:
         
-        HWMON_MODULES="coretemp nct6775"
+        iptables-save > /etc/iptables/iptables.rules
         
-3. You can run the `sensors` command to test whether the sensors work.
-
-#HDD Monitoring
-
-1. Install the `smartmontools` and `hddtemp` packages:
+3. Run the following commands:
         
-        pacman -S smartmontools hddtemp
+        iptables -N TCP
+        iptables -N UDP
         
-2. You can run the `hddtemp /dev/sd(b|c)` command to make sure the spinning drives' sensors work and the `smartctl -a /dev/sda` command to get the S.M.A.R.T. information, including the temperature, of the SSD.
-3. Set up the `smartd` daemon to monitor the drives' S.M.A.R.T. attributes:
-    1. Edit the `/etc/smartd.conf` configuration file:
-            
-            DEVICESCAN -a -m marco1475@gmail.com -n standby,24,q -o on -s (S/../../1/12|L/../01/./09) -S on -W 4,40,45
-            
-        - `-a` monitor all attributes
-        - `-m` send alert e-mails to `marco1475@gmail.com` (add `-M test` to send a test e-mail when the service starts)
-        - `-n` do not check attributes when the disk is in `standby` mode (or any lower mode, such as `off` or `sleep`), unless it happened `24` times, but be `q`uiet about missing the attribute checks (do not log them)
-        - `-o` automatic offline data collection is `on`
-        - `-s` schedule a short test every Monday at noon and a long test every 1st of the month at 9am (`T/MM/DD/d/HH`, i.e. type, month, day, day of the week, hour)
-        - `S` automatic attribute autosave is `on`
-        - `W` warn about temperature changes of `4` degrees or more between runs, log when the temperature reaches `40` degrees, and log and e-mail if the temperature reaches `45` degrees
-    2. Create the `/etc/default/smartmontools` file to change the default frequency of status checks from 1800 seconds (30 minutes) to 3600 seconds (1 hour):
-            
-            SMARTD_ARGS="-i 21600"  Check status every 21600 seconds (3 hours)
-            
-    3. Run the daemon:
-            
-            systemctl start smartd.service
-            
-    4. Check the status of the service and the log for any errors:
-            
-            systemctl status smartd.service
-            journalctl -u smartd
-            
-    5. Add the `smartd` daemon to the startup sequence:
-            
-            systemctl enable smartd.service
-            
-#Reporting
-
-1. Copy `compose_email.sh`, `cpu_temperature.sh`, `hdd_temperature.sh`, `raid_check.sh`, `send_interval_email.sh`, `send_timed_email.sh`, and `tmp_usage.sh` to `/usr/local/bin` and make them executable (`chmod +x`).
-2. Create `.service` and `.timer` files in `/etc/systemd/system` for each of the scripts you wish to run repeatedly:
-    - `.service` files:
+        iptables -P FORWARD DROP
         
-        [Unit]
-        Description=\<description\>
+        iptables -P OUTPUT ACCEPT
         
-        [Service]
-        Type=oneshot
-        ExecStart=/usr/local/bin/\<script\>.sh
+        iptables -P INPUT DROP
+        iptables -A INPUT -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+        iptables -A INPUT -i lo -j ACCEPT
+        iptables -A INPUT -m conntrack --ctstate INVALID -j DROP
+        iptables -A INPUT -p icmp --icmp-type 8 -m conntrack --ctstate NEW -j ACCEPT
+        iptables -A INPUT -p udp -m conntrack --ctstate NEW -j UDP
+        iptables -A INPUT -p tcp --syn -m conntrack --ctstate NEW -j TCP
+        iptables -A INPUT -p udp -j REJECT --reject-with icmp-port-unreachable
+        iptables -A INPUT -p tcp -j REJECT --reject-with tcp-reset
+        iptables -A INPUT -j REJECT --reject-with icmp-proto-unreachable
         
-    - `.timer` files:
+4. Save the general rules to the configuration file:
         
-        [Unit]
-        Description=\<description\>
+        iptables-save > /etc/iptables/iptables.rules
         
-        [Timer]
-        OnUnitActivateSec=\<time\> -or- OnCalendar=\<time\>
+5. Add port-specific rules to the configuration, in the order of their frequency:
         
-        [Install]
-        WantedBy=timers.target
+        iptables -A TCP -p tcp --dport 80 -j ACCEPT    # HTTP
+        iptables -A TCP -p tcp --dport 443 -j ACCEPT   # HTTPS
+        iptables -A TCP -p tcp --dport 6622 -j ACCEPT  # SSH
+        iptables -A TCP -p tcp --dport 6621 -j ACCEPT  # FTP
+        iptables -A TCP -p tcp --dport 65534 -j ACCEPT # MPD Control
+        iptables -A TCP -p tcp --dport 65535 -j ACCEPT # MPD Stream
         
-3. Notify `systemd` that new services were added:
+6. Save the configuration to the configuration file:
         
-        systemctl daemon-reload
+        iptables-save > /etc/iptables/iptables.rules
         
-4. Start and enable services using `systemctl`:
+7. Prevent `SYN` scans:
         
-        systemctl start <service_name>.timer
-        systemctl enable <service_name>.timer
+        iptables -I TCP -p tcp -m recent --update --seconds 60 --name TCP-PORTSCAN -j REJECT --reject-with tcp-reset
+        iptables -D INPUT -p tcp -j REJECT --reject-with tcp-reset    # Delete the old rule
+        iptables -A INPUT -p tcp -m recent --set --name TCP-PORTSCAN -j REJECT --reject-with tcp-reset
         
-5. You check active timers by calling `systemctl list-timers`.
+8. Prevent `UDP` scans:
+        
+        iptables -I UDP -p udp -m recent --update --seconds 60 --name UDP-PORTSCAN -j REJECT --reject-with icmp-port-unreachable
+        iptables -D INPUT -p udp -j REJECT --reject-with icmp-port-unreachable    # Delete the old rule
+        iptables -A INPUT -p udp -m recent --set --name UDP-PORTSCAN -j REJECT --reject-with icmp-port-unreachable
+        
+9. Ensure the final default rule is the last rule in the configuration:
+        
+        iptables -D INPUT -j REJECT --reject-with icmp-proto-unreachable
+        iptables -A INPUT -j REJECT --reject-with icmp-proto-unreachable
+        
+10. Save the configuration to the configuration file:
+        
+        iptables-save > /etc/iptables/iptables.rules
