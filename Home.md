@@ -6,6 +6,9 @@ This Wiki contains all information (instructions, command snippets, and files) n
 3. [E-mail Forwarder](E-mail Forwarder)
 9. [Common Tasks](Common Tasks)
 
+ToDo:
+- Set vim as default editor.
+
 Ports:  
 HTTP: 80  
 HTTPS: 443  
@@ -93,3 +96,46 @@ MPD Stream: 65535
         
 #Fail2Ban
 
+1. Install the `fail2ban` package:
+        
+        pacman -S fail2ban
+        
+2. Harden the `fail2ban` service:
+    1. Create a drop-in configuration file for the `fail2ban` service:
+            
+            systemctl edit fail2ban
+            
+    2. In the text editor that opened, add the following lines:
+            
+            [Service]
+            CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_NET_ADMIN CAP_NET_RAW
+            ReadOnlyDirectories=/
+            ReadWriteDirectories=/var/run/fail2ban /var/lib/fail2ban /tmp /var/log/fail2ban
+            
+3. Make sure to reload the `systemd` daemon to make it aware of the drop-in configuration file:
+        
+        systemctl daemon-reload
+        
+4. Create a new `/etc/fail2ban/jail.d/ssh-iptables.conf` local `jail` file:
+        
+        [DEFAULT]
+        ignoreip = 127.0.0.1/8 192.168.1.3/24
+        bantime = 600
+        
+        [sshd]
+        enabled = true
+        filter = sshd
+        action = iptables[name=SSH, port=6622, protocol=tcp]
+                 sendmail-whois[name=SSH, dest=marco1475@gmail.com, sender=babylon5server@gmail.com]
+        backend = %(sshd_backend)s
+        logpath = %(sshd_log)s
+        maxretry = 5
+        
+5. Start the `fail2ban` service:
+        
+        systemctl start fail2ban.service
+        
+6. Check on the status of the service (`systemctl status fail2ban.service`) and if it is running correctly, ensure it starts on boot:
+        
+        systemctl enable fail2ban.service
+        
