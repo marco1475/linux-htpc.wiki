@@ -6,6 +6,15 @@ This Wiki contains all information (instructions, command snippets, and files) n
 3. [E-mail Forwarder](E-mail Forwarder)
 9. [Common Tasks](Common Tasks)
 
+Ports:
+HTTP: 80
+HTTPS: 443
+FTP: 6621
+SSH: 6622
+???: 14183
+MPD Control: 65534
+MPD Stream: 65535
+
 #CPU Monitoring
 
 1. Install the `lm_sensors` package:
