@@ -20,8 +20,10 @@
     2. Add the following to the configuration file and save it as as `/etc/systemd/system/sshd.socket.d/override.conf`:
             
             [Socket]
+            ListenStream=
             ListenStream=6622
             
+        - The first `ListenStream=` line is needed to prevent SSH from listening on the default port 22.
     3. Start and enable the service:
         
             systemctl start sshd.socket
