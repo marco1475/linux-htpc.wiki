@@ -7,8 +7,13 @@ This Wiki contains all information (instructions, command snippets, and files) n
 9. [Common Tasks](Common Tasks)
 
 ToDo:
-- Set vim as default editor.
-- Install mlocate, run updatedb, search.
+- "User Environment"
+    - Create user.
+    - Sudoers.
+    - Set vim as default editor.
+    - Install mlocate, run updatedb, search.
+    - IRC chat.
+    - SSH, FTP, Samba.
 
 Ports:  
 HTTP: 80  
