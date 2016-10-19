@@ -8,7 +8,7 @@ This Wiki contains all information (instructions, command snippets, and files) n
 
 ToDo:
 - Set vim as default editor.
-- Install mlocate.
+- Install mlocate, run updatedb, search.
 
 Ports:  
 HTTP: 80  
