@@ -8,7 +8,17 @@
         
 #Create the User
 
-1. 
+1. Create the `marco1475` user:
+        
+        useradd -m -G users,wheel -s /bin/bash marco1475
+        
+2. Give the `marco1475` user a password:
+        
+        passwd marco1475
+        
+3. Add the `marco1475` user to the `sudoers` file:
+        
+        
 #locate
 
 1. Install the `mlocate` package:
