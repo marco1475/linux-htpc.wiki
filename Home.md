@@ -3,8 +3,8 @@ This Wiki contains all information (instructions, command snippets, and files) n
 0. [Prerequisites](Prerequisites)
 1. [Installation](Installation)
 2. [Data Disks](Data Disks)
-3. [Configuration](System Configuration)
-3. [Monitoring](System Monitoring)
+3. [Configuration](Configuration)
+3. [Monitoring](Monitoring)
 9. [Common Tasks](Common Tasks)
 
 ToDo:
