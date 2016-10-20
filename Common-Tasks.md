@@ -8,6 +8,10 @@
     Write   2
     Execute 1
     
+#Adding User to a New Group
+    
+    usermod -aG \<group\> \<user\>
+    
 #Determining the Kernel Version
 
     uname -r
