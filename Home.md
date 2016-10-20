@@ -133,10 +133,11 @@ MPD Stream: 65535
         filter = sshd
         action = iptables[name=SSH, port=6622, protocol=tcp]
                  sendmail-whois[name=SSH, dest=marco1475@gmail.com, sender=babylon5server@gmail.com]
-        backend = systemd #%(sshd_backend)s
-        logpath = %(sshd_log)s
+        backend = systemd
         maxretry = 5
         
+    - By default `%(sshd_backend)s` is set to `auto`, which will try to use `pyinotify`, `gamin`, and `polling`, but not `systemd`.
+    - When using the `systemd` backend, specifying `logpath` for a jail is not valid.
 5. Start the `fail2ban` service:
         
         systemctl start fail2ban.service
