@@ -6,7 +6,9 @@
         EDITOR="/usr/bin/vim"
         VISUAL="/usr/bin/vim"
         
+#Create the User
 
+1. 
 #locate
 
 1. Install the `mlocate` package:
