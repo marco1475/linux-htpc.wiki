@@ -1,1 +1,36 @@
 #System Defaults
+
+#Secure Shell
+
+##Installation and Configuration
+
+1. Install the `openssh` package:
+        
+        pacman -S openssh
+        
+2. Configure the SSH daemon (`sshd`) by modifying `/etc/ssh/sshd_config`:
+        
+        Port 6622
+        PermitRootLogin no
+        ChallengeResponseAuthentication no
+        Banner /etc/issue
+        AllowUser marco1475
+        
+3. Start the SSH daemon as a socket (with on-demand daemon instantiation):
+    1. Create a drop-in configuration file for the `sshd.socket` service:
+            
+            systemctl edit sshd.socket
+            
+    2. Add the following to the configuration file and save it as as `/etc/systemd/system/sshd.socket.d/override.conf`:
+            
+            [Socket]
+            ListenStream=
+            ListenStream=6622
+            
+        - The first `ListenStream=` line is needed to prevent SSH from listening on the default port 22.
+    3. Start and enable the service:
+        
+            systemctl start sshd.socket
+            systemctl enable sshd.socket
+            
+##SSH Keys
