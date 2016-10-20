@@ -1,10 +1,11 @@
 This Wiki contains all information (instructions, command snippets, and files) necessary to set up a Linux HTPC.
 
-0. [Prerequisites](Prerequisites)
-1. [Installation](Installation)
-2. [Data Disks](Data Disks)
-3. [Configuration](Configuration)
-3. [Monitoring](Monitoring)
+1. [Prerequisites](Prerequisites)
+2. [Installation](Installation)
+3. [Data Disks](Data Disks)
+4. [Configuration](Configuration)
+5. [Monitoring](Monitoring)
+6. [Security](Security)
 9. [Common Tasks](Common Tasks)
 
 ToDo:
