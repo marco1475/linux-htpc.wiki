@@ -116,7 +116,7 @@ MPD Stream: 65535
             [Service]
             CapabilityBoundingSet=CAP_DAC_READ_SEARCH CAP_NET_ADMIN CAP_NET_RAW
             ReadOnlyDirectories=/
-            ReadWriteDirectories=/var/run/fail2ban /var/lib/fail2ban /tmp /var/log/fail2ban
+            ReadWriteDirectories=/var/run/fail2ban /var/lib/fail2ban /tmp /var/log/fail2ban.log
             
 3. Make sure to reload the `systemd` daemon to make it aware of the drop-in configuration file:
         
@@ -133,7 +133,7 @@ MPD Stream: 65535
         filter = sshd
         action = iptables[name=SSH, port=6622, protocol=tcp]
                  sendmail-whois[name=SSH, dest=marco1475@gmail.com, sender=babylon5server@gmail.com]
-        backend = %(sshd_backend)s
+        backend = systemd #%(sshd_backend)s
         logpath = %(sshd_log)s
         maxretry = 5
         
