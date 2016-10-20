@@ -12,7 +12,6 @@ ToDo:
 - "User Environment"
     - Create user.
     - Sudoers.
-    - Set vim as default editor.
     - IRC chat.
     - SSH, FTP, Samba.
 
