@@ -2,6 +2,12 @@
 
 `Shift` + `PgUp` or `PgDn` will scroll through the console log.
 
+#User Permissions
+    
+    Read    4
+    Write   2
+    Execute 1
+    
 #Determining the Kernel Version
 
     uname -r
