@@ -1,6 +1,13 @@
 #User Environment
 
-##locate
+1. Edit `/etc/environment`:
+        
+        # Make vim the default editor
+        EDITOR="/usr/bin/vim"
+        VISUAL="/usr/bin/vim"
+        
+
+#locate
 
 1. Install the `mlocate` package:
         
@@ -12,6 +19,8 @@
         
 3. Make `updatedb` run every few hours:
     - **TODO!!!**
+
+#tmux
 
 #Secure Shell
 
