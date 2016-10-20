@@ -13,7 +13,6 @@ ToDo:
     - Create user.
     - Sudoers.
     - Set vim as default editor.
-    - Install mlocate, run updatedb, figure out how to run updatedb regularly.
     - IRC chat.
     - SSH, FTP, Samba.
 
