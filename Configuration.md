@@ -1,4 +1,17 @@
-#System Defaults
+#User Environment
+
+##locate
+
+1. Install the `mlocate` package:
+        
+        pacman -S mlocate
+        
+2. Run `updatedb` as root to initialize the database:
+        
+        updatedb
+        
+3. Make `updatedb` run every few hours:
+    - **TODO!!!**
 
 #Secure Shell
 
