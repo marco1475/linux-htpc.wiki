@@ -18,6 +18,8 @@
         
 3. Add the `marco1475` user to the `sudoers` file:
         
+        Defaults requiretty
+        marco1475 ALL=(ALL) ALL
         
 #locate
 
