@@ -36,6 +36,22 @@
 
 #tmux
 
+1. Install the `tmux` package:
+        
+       pacman -S tmux
+       
+2. Edit the `~/.tmux.conf` file:
+    - **TODO**
+
+#irssi
+
+1. Install the `irssi` package:
+        
+        pacman -S irssi
+        
+2. Edit the `~/.irssi/config` file:
+    - **TODO**
+
 #Secure Shell
 
 ##Installation and Configuration
