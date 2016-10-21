@@ -10,9 +10,6 @@ This Wiki contains all information (instructions, command snippets, and files) n
 
 ToDo:
 - "User Environment"
-    - Create user.
-    - Sudoers.
-    - IRC chat.
     - SSH, FTP, Samba.
 
 Ports:  
