@@ -29,6 +29,12 @@
     
     ssh -p port user@server-address
     
+#Connecting to an IRC channel using `irssi`:
+    
+    /connect chat.freenode.net
+    /msg NickServ idenfity marco1475 \<password\>
+    /join #archlinux
+    
 #Securely wiping a disk
 
     dd if=/dev/urandom of=/dev/sdX bs=512
