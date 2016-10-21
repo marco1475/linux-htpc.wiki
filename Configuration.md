@@ -86,3 +86,27 @@
             systemctl enable sshd.socket
             
 ##SSH Keys
+
+1. If you don't have an SSH key, create a public-private key pair:
+        
+        ssh-keygen -b 4096
+        
+2. Copy the `id_rsa.pub` public key to the server:
+        
+        scp ~/.ssh/id_rsa.pub marco1475@babylon5:
+        
+3. If the user does not have a `~/.ssh` directory, create it:
+        
+        mkdir ~/.ssh
+        chmod 700 ~/.ssh
+        
+4. Add the public key to the user's `authorized_keys` file on the server:
+        
+        cat ~/id_rsa.pub >> ~/.ssh/authorized_keys
+        rm ~/id_rsa.pub
+        chmod 400 ~/.ssh/authorized_keys
+        
+5. Restart the SSH service:
+        
+        systemctl restart sshd.socket
+        
