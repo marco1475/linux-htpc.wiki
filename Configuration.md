@@ -141,3 +141,7 @@
         google-authenticator
         
     - Add the account to your Google Authenticator mobile app by scanning the QR code shown.
+5. Restart the `sshd.socket` service:
+        
+        systemctl restart sshd.socket
+        
