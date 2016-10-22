@@ -89,3 +89,22 @@
                 [Service]
                 TTYVTDisallocate=no
                 
+#Installing AUR Packages
+
+1. Create a directory for the AUR build and change directories:
+        
+        mkdir ~/aur && cd ~/aur
+        
+2. Download the `PKGBUILD` tarball from the Arch User Repository:
+        
+        wget <url> .
+        
+3. Extract the tarball to the AUR build directory created in step 1:
+        
+        tar -xvf \<package_name\>.tar.gz
+        
+4. Change directory to the extracted package, verify the `PKGBUILD` and all `.install` files for malicious code, and build the package:
+        
+        cd \<package_name\>
+        makepkg -sri    # Run this as normal user, not root!
+        
