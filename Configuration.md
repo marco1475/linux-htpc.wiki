@@ -127,10 +127,15 @@
         
         pacman -S qrencode
         
-3. Edit `/etc/pam.d/sshd` and add the following line right after `auth include system-remote-login`:
-        
-        auth required pam_google_authenticator.so no_increment_hotp
-        
+3. Edit `/etc/pam.d/sshd`:
+    1. Comment out the following line:
+            
+            #auth include system-remote-login
+            
+    2. Add the following line right after the just commented-out line:
+            
+            auth required pam_google_authenticator.so no_increment_hotp
+            
 4. Generate the secret key file in the user's home directory:
         
         google-authenticator
