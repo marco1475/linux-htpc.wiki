@@ -118,4 +118,21 @@
         
 ##Two-factor Authentication
 
-1. Install [`libpam-google-authenticator`](https://aur.archlinux.org/packages/libpam-google-authenticator/) from the AUR:
+1. Install the `libpam-google-authenticator` package from the [AUR](https://aur.archlinux.org/packages/libpam-google-authenticator/).
+    - Run the following after the installation has succeeded:
+            
+            libtool --finish /usr/lib/security
+            
+2. Install the `qrencode` package:
+        
+        pacman -S qrencode
+        
+3. Edit `/etc/pam.d/sshd` and add the following line right after `auth include system-remote-login`:
+        
+        auth required pam_google_authenticator.so no_increment_hotp
+        
+4. Generate the secret key file in the user's home directory:
+        
+        google-authenticator
+        
+    - Add the account to your Google Authenticator mobile app by scanning the QR code shown.
