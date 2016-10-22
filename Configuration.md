@@ -34,6 +34,12 @@
 3. Make `updatedb` run every few hours:
     - **TODO!!!**
 
+#wget
+
+1. Install the `wget` package:
+        
+        pacman -S wget
+        
 #tmux
 
 1. Install the `tmux` package:
