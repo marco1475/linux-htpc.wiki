@@ -8,6 +8,10 @@
     Write   2
     Execute 1
     
+#Updating the System
+    
+    pacman -Syu
+    
 #Adding User to a New Group
     
     usermod -aG \<group\> \<user\>
