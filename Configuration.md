@@ -116,3 +116,6 @@
         
         systemctl restart sshd.socket
         
+##Two-factor Authentication
+
+1. Install [`libpam-google-authenticator`](https://aur.archlinux.org/packages/libpam-google-authenticator/) from the AUR:
