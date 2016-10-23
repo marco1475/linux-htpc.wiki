@@ -20,6 +20,21 @@
     
     pacman -Syu
     
+#`systemd` Services
+- Start and stop:
+    
+    systemctl start <service_name>.service
+    systemctl stop <service_name>.service
+    
+- Add and remove from boot sequence:
+    
+    systemctl enabkle <service_name>.service
+    systemctl disable <service_name>.service
+    
+- Reload changed configuration files:
+    
+    systemctl daemon-reload
+    
 #Adding User to a New Group
     
     usermod -aG \<group\> \<user\>
