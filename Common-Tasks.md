@@ -10,11 +10,11 @@
     
 #Installing a Package
     
-    pacman -S \<package_name\>
+    pacman -S <package_name>
     
 #Uninstalling a Package
     
-    pacman -Rs \<package_name\>
+    pacman -Rs <package_name>
     
 #Updating the System
     
