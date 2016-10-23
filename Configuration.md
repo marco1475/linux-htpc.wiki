@@ -135,7 +135,12 @@
         
         pacman -S qrencode
         
-3. Edit `/etc/pam.d/sshd`:
+3. Edit `/etc/ssh/sshd_config`:
+        
+        ChallengeResponseAuthentication yes
+        AuthenticationMethods publickey,keyboard-interactive:pam
+        
+4. Edit `/etc/pam.d/sshd`:
     1. Comment out the following line:
             
             #auth include system-remote-login
