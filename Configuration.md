@@ -58,7 +58,7 @@
 2. Edit the `~/.irssi/config` file:
     - **TODO**
 
-#Secure Shell
+#SSH
 
 ##Installation and Configuration
 
@@ -93,26 +93,34 @@
             
 ##SSH Keys
 
-1. If you don't have an SSH key, create a public-private key pair:
+###Creating Keys
+
+1. Create a public-private key pair:
         
         ssh-keygen -b 4096
         
-2. Copy the `id_rsa.pub` public key to the server:
+    - Use RSA, because DSA has been deprecated due to security concerns, ECDSA may also have security flaws, and Ed25519 isn't widely established.
+    - Use 4096 bit key size, because NSA Fact Sheet Suite B Cryptography suggests a minimum 3072-bit modulus for RSA.
+    - On Windows, use `PuTTYgen` to convert the `id_rsa` key to a `.ppk` key usable with Putty. 
+
+###Copying Keys to the Server
+
+1. Copy the `id_rsa.pub` public key to the server:
         
         scp ~/.ssh/id_rsa.pub marco1475@babylon5:
         
-3. If the user does not have a `~/.ssh` directory, create it:
+2. If the user does not have a `~/.ssh` directory, create it:
         
         mkdir ~/.ssh
         chmod 700 ~/.ssh
         
-4. Add the public key to the user's `authorized_keys` file on the server:
+3. Add the public key to the user's `authorized_keys` file on the server:
         
         cat ~/id_rsa.pub >> ~/.ssh/authorized_keys
         rm ~/id_rsa.pub
         chmod 400 ~/.ssh/authorized_keys
         
-5. Restart the SSH service:
+4. Restart the SSH service:
         
         systemctl restart sshd.socket
         
@@ -145,3 +153,39 @@
         
         systemctl restart sshd.socket
         
+##File Transfer
+
+#FTP
+
+1. Install the `vsftpd` package:
+        
+        pacman -S vsftpd
+        
+2. Edit the `/etc/vsftpd.conf` configuration file:
+        
+        anonymous_enable=NO
+        local_enable=YES
+        write_enable=YES
+        chroot_local_user=YES
+        chroot_list_enable=YES
+        chroot_list_file=/etc/vsftpd.chroot_list
+        userlist_enable=YES
+        userlist_deny=NO
+        userlist_file=/etc/vsftpd.user_list
+        listen=YES
+        max_clients=10
+        max_per_ip=2
+        listen_port=6621
+        
+3. Create the `chroot_list` and `user_list` files:
+        
+        touch /etc/vsftpd.chroot_list
+        echo marco1475 > /etc/vsftpd.user_list
+        
+4. Enable the `nf_conntrack_ftp` kernel module which tracks the randomly-assigned transfer port (as opposed to the hard-coded listen port) and updates `iptables` accordingly:
+        
+        echo nf_conntrack_ftp > /etc/modules-load.d/nf_conntrack_ftp.conf
+        iptables -A PREROUTING -t raw -p tcp --dport 21 -j CT --helper ftp
+        iptables-save > /etc/iptables/iptables.rules
+        
+5. Reboot the machine.
