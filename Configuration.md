@@ -189,5 +189,3 @@
                 iptables -A PREROUTING -t raw -p tcp --dport 6621 -j CT --helper ftp
                 iptables-save > /etc/iptables/iptables.rules
                 
-
-#SMB
