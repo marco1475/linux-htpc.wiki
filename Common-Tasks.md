@@ -8,6 +8,14 @@
     Write   2
     Execute 1
     
+#Installing a Package
+    
+    pacman -S \<package_name\>
+    
+#Uninstalling a Package
+    
+    pacman -Rs \<package_name\>
+    
 #Updating the System
     
     pacman -Syu
