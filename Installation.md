@@ -177,7 +177,7 @@
 4. Setup the system clock:
         
         ln -s /usr/share/zoneinfo/US/Eastern /etc/localtime
-        hwclock --systohc
+        hwclock --systohc --utc
         
 5. Uncomment `en_US.UTF-8 UTF-8` in `/etc/locale.gen` and generate locales with:
         
