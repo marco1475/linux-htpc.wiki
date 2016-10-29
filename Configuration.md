@@ -6,6 +6,10 @@
         EDITOR="/usr/bin/vim"
         VISUAL="/usr/bin/vim"
         
+2. Use `systemd-timesyncd` to synchronize your system clock using NTP:
+        
+        timedatectl set-ntp true 
+        
 #Create the User
 
 1. Create the `marco1475` user:
