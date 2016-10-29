@@ -6,6 +6,8 @@ This Wiki contains all information (instructions, command snippets, and files) n
 4. [Configuration](Configuration)
 5. [Monitoring](Monitoring)
 6. [Security](Security)
+7. [Audio](Audio)
+8. [Video](Video)
 9. [Common Tasks](Common Tasks)
 
 ToDo:
