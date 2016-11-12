@@ -11,8 +11,8 @@ This Wiki contains all information (instructions, command snippets, and files) n
 9. [Common Tasks](Common Tasks)
 
 ToDo:
-- "User Environment"
-    - SSH, FTP, Samba.
+- `updatedb` cron
+- `iptables` doesn't seem to work
 
 Ports:  
 HTTP: 80  
