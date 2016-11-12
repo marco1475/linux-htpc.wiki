@@ -18,3 +18,7 @@
         
         speaker-test -D hw:0,8 -c 6
         
+6. Test whether you can play a `.wav` song:
+        
+        aplay -D hw:0,8 Track06.wav
+        
