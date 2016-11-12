@@ -14,3 +14,7 @@
         
         speaker-test -D default:PCH -c 2
         
+5. Test whether you can hear the test sound on the `HDMI:8` device:
+        
+        speaker-test -D hw:0,8 -c 6
+        
