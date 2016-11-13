@@ -40,3 +40,5 @@
     - When asked select `xf86-input-libinput`.
     - Note that you only need the `xorg-twm`, `xorg-xclock`, and `xterm` packages if you wish to run a bare-bones X server via `startx`.
 2. 
+
+Run `mplayer`: mplayer -ao alsa:device=hw=0.8 file
