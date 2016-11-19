@@ -6,7 +6,7 @@
         
 2. Test that `mplayer` works:
         
-        mplayer -ao alsa:device=hw=0.8 \<file\>
+        mplayer -ao alsa:device=hw=0.8 <file>
         
 
 #mpd
@@ -22,4 +22,4 @@
         sudo systemctl start emby-server.service
         sudo systemctl enable emby-server.service
         
-3. Finish the server setup using a web browser by navigating to `http://\<server\>:8096/`.
+3. Finish the server setup using a web browser by navigating to `http://<server>:8096/`.
