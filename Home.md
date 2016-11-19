@@ -8,7 +8,8 @@ This Wiki contains all information (instructions, command snippets, and files) n
 6. [Security](Security)
 7. [Audio](Audio)
 8. [Video](Video)
-9. [Common Tasks](Common Tasks)
+9. [Multimedia](Multimedia)
+10. [Common Tasks](Common Tasks)
 
 ToDo:
 - `updatedb` cron
