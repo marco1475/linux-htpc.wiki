@@ -11,6 +11,17 @@
 
 #mpd
 
+1. Install the `mpd` and `ncmpcpp` packages:
+        
+        sudo pacman -S mpd ncmpcpp
+        
+2. Add the `mpd` user to the group `audio`:
+        
+        sudo gpasswd -a mpd audio
+        
+3. Edit the `/etc/mpd.conf` configuration file:
+        
+        
 #Emby
 
 1. Install the `emby-server` package:
