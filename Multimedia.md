@@ -54,6 +54,8 @@
                 always_on "yes"
         }
         
+    - Remember, `mpd` clients are only controlling the music; to listen to the HTTP stream, you have to load the `http://server:port` address in a music player, e.g. VLC.
+
 #Emby
 
 1. Install the `emby-server` package:
