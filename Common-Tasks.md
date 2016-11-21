@@ -35,6 +35,12 @@
     
     systemctl daemon-reload
     
+- See log of a given service:
+    
+    journalctl -u service-name.service -b
+    
+    - `-b` limits the log to the current boot session.
+
 #Adding User to a New Group
     
     usermod -aG \<group\> \<user\>
