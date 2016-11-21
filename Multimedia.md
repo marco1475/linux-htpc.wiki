@@ -21,6 +21,38 @@
         
 3. Edit the `/etc/mpd.conf` configuration file:
         
+        # See: /usr/share/doc/mpd/mpdconf.example
+        
+        pid_file "/run/mpd/mpd.pid"
+        db_file "/var/lib/mpd/mpd.db"
+        state_file "/var/lib/mpd/mpdstate"
+        
+        playlist_directory "/data/audio/playlists"
+        music_directory "/data/audio/music"
+        
+        user "mpd"
+        password "<password>@read,add,control,admin"
+        default_permissions "read,control"
+        
+        port "25286"
+        
+        filesystem_charset "UTF-8"
+        auto_update "yes"
+        
+        audio_output {
+                type "alsa"
+                name "MPD HDMI"
+                device "hw:0,8"
+        }
+        
+        audio_output {
+                type "httpd"
+                name "MPD Stream"
+                encoder "lame"
+                port "65535"
+                bitrate "192"
+                always_on "yes"
+        }
         
 #Emby
 
