@@ -23,6 +23,7 @@
 #`vimdiff` Commands
 
 |Action         |Shortcut       |
+|---------------|---------------|
 |next change    |]c             |
 |previous change|[c             |
 |diff obtain    |do             |
