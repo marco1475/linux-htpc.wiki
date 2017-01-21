@@ -22,16 +22,16 @@
     
 #`vimdiff` Commands
 
-|Action         |Shortcut       |
-|---------------|---------------|
-|next change    |]c             |
-|previous change|[c             |
-|diff obtain    |do             |
-|diff put       |dp             |
-|fold open      |zo             |
-|fold close     |zc             |
-|rescan files   |:diffupdate    |
-|switch window  |Ctrl-W + Ctrl-W|
+|Action         |Shortcut         |
+|---------------|-----------------|
+|next change    |`]c`             |
+|previous change|`[c`             |
+|diff obtain    |`do`             |
+|diff put       |`dp`             |
+|fold open      |`zo`             |
+|fold close     |`zc`             |
+|rescan files   |`:diffupdate`    |
+|switch window  |`Ctrl-W + Ctrl-W`|
 
 - `diff obtain` and `diff put` are relative to the current split window, i.e. `obtain` copies from the other window to the current window and `put` copies from the current window to the other window.
 
