@@ -76,3 +76,15 @@
         sudo pacman -S kodi
         
 2. Install the `kodi-standalone-service` from AUR:
+        
+        mkdir ~/aur && cd ~/aur
+        wget https://aur.archlinux.org/cgit/aur.git/snapshot/kodi-standalone-service.tar.gz .
+        tar -xvf kodi-standalone-service.tar.gz
+        cd kodi-standalone-service
+        makepkg -sri    # Run this as normal user, not root!
+        
+3. Start and enable the `kodi.service`:
+        
+        sudo systemctl start kodi.service
+        sudo systemctl enable kodi.service
+        
