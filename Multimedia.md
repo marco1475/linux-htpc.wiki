@@ -68,3 +68,11 @@
         sudo systemctl enable emby-server.service
         
 3. Finish the server setup using a web browser by navigating to `http://<server>:8096/`.
+
+#Kodi
+
+1. Install the `kodi` package:
+        
+        sudo pacman -S kodi
+        
+2. Install the `kodi-standalone-service` from AUR:
