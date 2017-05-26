@@ -1,4 +1,4 @@
-#Kernel Mode Setting
+# Kernel Mode Setting
 
 1. Under normal circumstances it should be enough to add the `i915` kernel module to the initramfs to get early KMS to work:
         
@@ -20,7 +20,7 @@
                 
                 video=1920x1080@60D drm_kms_helper.edid_firmware=edid/dell_p2715q.edid
                 
-#Hardware Acceleration
+# Hardware Acceleration
 
 1. Install the `libva-intel-driver` package:
         
@@ -31,7 +31,7 @@
         
         vainfo
         
-#Xorg
+# Xorg
 
 1. Install the following packages:
         
