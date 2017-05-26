@@ -1,4 +1,4 @@
-#mplayer
+# mplayer
 
 1. Install the `mplayer` package:
         
@@ -9,7 +9,7 @@
         mplayer -ao alsa:device=hw=0.8 <file>
         
 
-#mpd
+# mpd
 
 1. Install the `mpd` and `ncmpcpp` packages:
         
@@ -56,7 +56,7 @@
         
     - Remember, `mpd` clients are only controlling the music; to listen to the HTTP stream, you have to load the `http://server:port` address in a music player, e.g. VLC.
 
-#Emby
+# Emby
 
 1. Install the `emby-server` package:
         
@@ -69,7 +69,7 @@
         
 3. Finish the server setup using a web browser by navigating to `http://<server>:8096/`.
 
-#Kodi
+# Kodi
 
 1. Install the `kodi` package:
         
