@@ -93,7 +93,7 @@
             systemctl start sshd.socket
             systemctl enable sshd.socket
             
-4. Copy your SSH public key to the server (if you don't have one, create either an [[SSH|Security#SSH-Keys]] or [[OpenPGP|Security#OpenPGP-Keys]] keypair):
+4. Copy your SSH public key to the server (if you don't have one, create either an [[SSH|Security#ssh-keys]] or [[OpenPGP|Security#openpgp-keys]] keypair):
     1. Copy the `id_rsa.pub` public key to the server:
         
         scp ~/.ssh/id_rsa.pub marco1475@babylon5:
