@@ -1,4 +1,4 @@
-#iptables
+# iptables
 
 1. Install the `iptables` package:
         
@@ -74,7 +74,7 @@
         
         systemctl enable iptables.service
         
-#Fail2Ban
+# Fail2Ban
 
 1. Install the `fail2ban` package:
         
