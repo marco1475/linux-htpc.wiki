@@ -1,4 +1,4 @@
-#Getting to the Virtual Console
+# Getting to the Virtual Console
 
 0. Ensure that USB devices have a higher boot priority than the internal hard drive.
     - When you see the ASRock boot screen, hit `F2` to enter the *UEFI Setup*.
@@ -28,7 +28,7 @@
         2. Add `nomodesetting` to the end of the command-line setting that appeared on the screen and hit `Enter`.
 6. You are now logged in as `root` in the virtual console of the Arch Linux installation.
 
-#Installation Preparation
+# Installation Preparation
 
 1. Verify the boot mode:
     - If the following command lists entries in the directory you have correctly booted using UEFI.  
@@ -47,7 +47,7 @@
             
     - After a while ensure the NTP synchronization was successful by running `timedatectl status` and look for `NTP synchronized: yes` in the output.
 
-#Partitioning the System Disk
+# Partitioning the System Disk
 
 **Note that partitions should start on a clean 1 MiB boundary so that block size of the file system aligns with the block size of the SSD.**
 
@@ -76,7 +76,7 @@
         
 5. Press `w` to write the partition table to disk.
 
-#Formatting the System Disk
+# Formatting the System Disk
 
 1. The EFI System Partition must be formatted as `FAT32`:
         
@@ -90,7 +90,7 @@
         
         lsblk -no name,uuid
         
-#Encrypting the System Disk
+# Encrypting the System Disk
 
 1. Encrypt the `root` partition using `dm-crypt`:
         
@@ -116,7 +116,7 @@
         
         cryptsetup close cryptroot
         
-#Mounting the System Disk
+# Mounting the System Disk
 
 1. Open the encrypted partition:
         
@@ -139,7 +139,7 @@
         
     - `genfstab` will use this structure to generate `/etc/fstab` for us.
 
-#Install the System
+# Install the System
 
 1. Before installing the system sort the `mirrorlist` according to each server's latency:
     1. Backup the existing `mirrorlist` file:
@@ -154,7 +154,7 @@
         
         pacstrap /mnt base base-devel efibootmgr vim
         
-#Configure the System
+# Configure the System
 
 1. Generate an `fstab` file from the mounted partitions using `UUID`s:
         
@@ -284,7 +284,7 @@
             
             mkinitcpio -p linux
             
-#Configure the Bootloader
+# Configure the Bootloader
 
 1. Install `systemd-boot` to provide a boot menu at startup:
         
@@ -307,7 +307,7 @@
         timeout 15
         editor  0
         
-#Reboot into the New System
+# Reboot into the New System
 
 1. Exit the `chroot`ed system:
         
