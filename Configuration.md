@@ -1,4 +1,4 @@
-#User Environment
+# User Environment
 
 1. Edit `/etc/environment`:
         
@@ -10,7 +10,7 @@
         
         timedatectl set-ntp true 
         
-#Create the User
+# Create the User
 
 1. Create the `marco1475` user:
         
@@ -25,7 +25,7 @@
         Defaults requiretty
         marco1475 ALL=(ALL) ALL
         
-#locate
+# locate
 
 1. Install the `mlocate` package:
         
@@ -38,13 +38,13 @@
 3. Make `updatedb` run every few hours:
     - **TODO!!!**
 
-#wget
+# wget
 
 1. Install the `wget` package:
         
         pacman -S wget
         
-#tmux
+# tmux
 
 1. Install the `tmux` package:
         
@@ -53,7 +53,7 @@
 2. Edit the `~/.tmux.conf` file:
     - **TODO**
 
-#irssi
+# irssi
 
 1. Install the `irssi` package:
         
@@ -62,9 +62,9 @@
 2. Edit the `~/.irssi/config` file:
     - **TODO**
 
-#SSH
+# SSH
 
-##Installation and Configuration
+## Installation and Configuration
 
 1. Install the `openssh` package:
         
@@ -95,9 +95,9 @@
             systemctl start sshd.socket
             systemctl enable sshd.socket
             
-##SSH Keys
+## SSH Keys
 
-###Creating Keys
+### Creating Keys
 
 1. Create a public-private key pair:
         
@@ -107,7 +107,7 @@
     - Use 4096 bit key size, because NSA Fact Sheet Suite B Cryptography suggests a minimum 3072-bit modulus for RSA.
     - On Windows, use [`PuTTYgen`](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html) to convert the `id_rsa` key to a `.ppk` key usable with [`PuTTY`](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html). 
 
-###Copying Keys to the Server
+### Copying Keys to the Server
 
 1. Copy the `id_rsa.pub` public key to the server:
         
@@ -128,7 +128,7 @@
         
         systemctl restart sshd.socket
         
-##Two-factor Authentication
+## Two-factor Authentication
 
 1. Install the `libpam-google-authenticator` package from the [AUR](https://aur.archlinux.org/packages/libpam-google-authenticator/).
     - Run the following after the installation has succeeded:
@@ -162,14 +162,14 @@
         
         systemctl restart sshd.socket
         
-##File Transfer
+## File Transfer
 
 - The two-factor authentication (key-pair + Google Authenticator) makes SFTP connections using (S)FTP clients more complicated:
     - Using "interactive" (or "prompt" or "keyboard") authentication modes won't work, because the first authentication level is the key pair.
     - However, using the "key' authentication mode will fail, because it doesn't answer the server's second, interactive prompt for the Google Authenticator passcode.
     - The solution is to use an SSH authentication agent (e.g. [`Pageant`](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)) to provide the key automatically and then select the "interactive" authentication mode, which will ask you for the Google Authenticator passcode.
 
-#FTP
+# FTP
 
 - FTP is much less secure than SFTP or SCP, so do not enable it on the server.
 - If for some reason you must, here are some tips:
