@@ -64,8 +64,6 @@
 
 # SSH
 
-## Installation and Configuration
-
 1. Install the `openssh` package:
         
         pacman -S openssh
@@ -95,80 +93,26 @@
             systemctl start sshd.socket
             systemctl enable sshd.socket
             
-## SSH Keys
-
-### Creating Keys
-
-1. Create a public-private key pair:
-        
-        ssh-keygen -b 4096
-        
-    - Use RSA, because DSA has been deprecated due to security concerns, ECDSA may also have security flaws, and Ed25519 isn't widely established.
-    - Use 4096 bit key size, because NSA Fact Sheet Suite B Cryptography suggests a minimum 3072-bit modulus for RSA.
-    - On Windows, use [`PuTTYgen`](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html) to convert the `id_rsa` key to a `.ppk` key usable with [`PuTTY`](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html). 
-
-### Copying Keys to the Server
-
-1. Copy the `id_rsa.pub` public key to the server:
+4. Copy your SSH public key to the server (if you don't have one, create either an SSH or OpenPGP keypair):
+    1. Copy the `id_rsa.pub` public key to the server:
         
         scp ~/.ssh/id_rsa.pub marco1475@babylon5:
         
-2. If the user does not have a `~/.ssh` directory, create it:
-        
-        mkdir ~/.ssh
-        chmod 700 ~/.ssh
-        
-3. Add the public key to the user's `authorized_keys` file on the server:
-        
-        cat ~/id_rsa.pub >> ~/.ssh/authorized_keys
-        rm ~/id_rsa.pub
-        chmod 400 ~/.ssh/authorized_keys
-        
-4. Restart the SSH service:
-        
-        systemctl restart sshd.socket
-        
-## Two-factor Authentication
-
-1. Install the `libpam-google-authenticator` package from the [AUR](https://aur.archlinux.org/packages/libpam-google-authenticator/).
-    - Run the following after the installation has succeeded:
+    2. If the user does not have a `~/.ssh` directory, create it:
             
-            libtool --finish /usr/lib/security
+            mkdir ~/.ssh
+            chmod 700 ~/.ssh
             
-2. Install the `qrencode` package:
-        
-        pacman -S qrencode
-        
-3. Edit `/etc/ssh/sshd_config`:
-        
-        ChallengeResponseAuthentication yes
-        AuthenticationMethods publickey,keyboard-interactive:pam
-        
-4. Edit `/etc/pam.d/sshd`:
-    1. Comment out the following line:
+    3. Add the public key to the user's `authorized_keys` file on the server:
             
-            #auth include system-remote-login
+            cat ~/id_rsa.pub >> ~/.ssh/authorized_keys
+            rm ~/id_rsa.pub
+            chmod 400 ~/.ssh/authorized_keys
             
-    2. Add the following line right after the just commented-out line:
+    4. Restart the SSH service:
             
-            auth required pam_google_authenticator.so no_increment_hotp
+            systemctl restart sshd.socket
             
-4. Generate the secret key file in the user's home directory:
-        
-        google-authenticator
-        
-    - Add the account to your Google Authenticator mobile app by scanning the QR code shown.
-5. Restart the `sshd.socket` service:
-        
-        systemctl restart sshd.socket
-        
-## File Transfer
-
-- The two-factor authentication (key-pair + Google Authenticator) makes SFTP connections using (S)FTP clients more complicated:
-    - Using "interactive" (or "prompt" or "keyboard") authentication modes won't work, because the first authentication level is the key pair.
-    - However, using the "key' authentication mode will fail, because it doesn't answer the server's second, interactive prompt for the Google Authenticator passcode.
-    - The solution is to use an SSH authentication agent (e.g. [`Pageant`](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)) to provide the key automatically and then select the "interactive" authentication mode, which will ask you for the Google Authenticator passcode.
-
 # FTP
 
 - FTP is much less secure than SFTP or SCP, so do not enable it on the server.
