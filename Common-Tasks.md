@@ -1,26 +1,26 @@
-#Scrolling Through Console Output
+# Scrolling Through Console Output
 
 `Shift` + `PgUp` or `PgDn` will scroll through the console log.
 
-#User Permissions
+# User Permissions
     
     Read    4
     Write   2
     Execute 1
     
-#Installing a Package
+# Installing a Package
     
     pacman -S <package_name>
     
-#Uninstalling a Package
+# Uninstalling a Package
     
     pacman -Rs <package_name>
     
-#Updating the System
+# Updating the System
     
     pacman -Syu
     
-#`vimdiff` Commands
+# `vimdiff` Commands
 
 |Action         |Shortcut         |
 |---------------|-----------------|
@@ -35,7 +35,7 @@
 
 - `diff obtain` and `diff put` are relative to the current split window, i.e. `obtain` copies from the other window to the current window and `put` copies from the current window to the other window.
 
-#`systemd` Services
+# `systemd` Services
 - Start and stop:
     
     systemctl start <service_name>.service
@@ -56,34 +56,34 @@
     
     - `-b` limits the log to the current boot session.
 
-#Adding User to a New Group
+# Adding User to a New Group
     
     usermod -aG \<group\> \<user\>
     
-#Determining the Kernel Version
+# Determining the Kernel Version
 
     uname -r
     
-#Determining if a Kernel Module is Loaded
+# Determining if a Kernel Module is Loaded
     
     lsmod | grep <module_name>
     
-#Writing vs. Appending to a File
+# Writing vs. Appending to a File
 
 - `>` writes to (i.e. overwrites) a file
 - `>>` appends to a file
 
-#Connecting Using SSH
+# Connecting Using SSH
     
     ssh -p port user@server-address
     
-#Connecting to an IRC channel using `irssi`:
+# Connecting to an IRC channel using `irssi`:
     
     /connect chat.freenode.net
     /msg NickServ idenfity marco1475 \<password\>
     /join #archlinux
     
-#Securely wiping a disk
+# Securely wiping a disk
 
     dd if=/dev/urandom of=/dev/sdX bs=512
 
@@ -92,7 +92,7 @@
         
         kill -USR1 $(pgrep dd)
 
-#Getting the Unique Identifiers
+# Getting the Unique Identifiers
 - `UUID`s:
         
         lsblk -no name,uuid
@@ -103,7 +103,7 @@
         lsblk -no name,partuuid
         ls -l /dev/disk/by-partuuid/
         
-#Open and Closing an Encrypted Partition (with LUKS)
+# Open and Closing an Encrypted Partition (with LUKS)
 
     cryptsetup open --type luks /dev/sdaX <dev-mapper-name>
     
@@ -111,14 +111,14 @@
     
     cryptsetup close <dev-mapper-name>
     
-#Updating `systemd-boot`
+# Updating `systemd-boot`
 
 - `systemd-boot` assumes the EFI System Partition is mounted on `/boot`, which is not true in our case (it's on `/esp` and `/boot` is `mount`-bound to `/boot`.
 - You have to pass `--path` to the update call:
         
         bootctl --path=/esp update
         
-#Reading Boot Messages
+# Reading Boot Messages
 
 - The logs can be accessed through:
     
@@ -137,7 +137,7 @@
                 [Service]
                 TTYVTDisallocate=no
                 
-#Installing AUR Packages
+# Installing AUR Packages
 
 1. Create a directory for the AUR build and change directories:
         
