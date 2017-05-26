@@ -1,4 +1,4 @@
-#E-mail Forwarder
+# E-mail Forwarder
 
 1. Install `msmtp` and `msmtp-mta`:
         
@@ -51,7 +51,7 @@
         echo "Hello there from Babylon 5 Server." | msmtp -a default marco1475@gmail.com
         
 
-#CPU Monitoring
+# CPU Monitoring
 
 1. Install the `lm_sensors` package:
         
@@ -63,7 +63,7 @@
         
 3. You can run the `sensors` command to test whether the sensors work.
 
-#HDD Monitoring
+# HDD Monitoring
 
 1. Install the `smartmontools` and `hddtemp` packages:
         
@@ -99,7 +99,7 @@
             
             systemctl enable smartd.service
             
-#Reporting
+# Reporting
 
 1. Copy `compose_email.sh`, `cpu_temperature.sh`, `hdd_temperature.sh`, `raid_check.sh`, `send_interval_email.sh`, `send_timed_email.sh`, and `tmp_usage.sh` to `/usr/local/bin` and make them executable (`chmod +x`).
 2. Create `.service` and `.timer` files in `/etc/systemd/system` for each of the scripts you wish to run repeatedly:
