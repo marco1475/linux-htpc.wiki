@@ -1,4 +1,4 @@
-#Creating the RAID1 Disk Array
+# Creating the RAID1 Disk Array
 
 1. Install `gptfdisk` and `mdadm`:
         
@@ -90,7 +90,7 @@
             
             mkinitcpio -p linux
             
-#Encrypting the RAID1 Disk Array
+# Encrypting the RAID1 Disk Array
 
 1. Encrypt the `/dev/md0` partition using `dm-crypt`:
         
