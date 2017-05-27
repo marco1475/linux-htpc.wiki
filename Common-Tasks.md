@@ -59,7 +59,7 @@
 
 # Adding User to a New Group
     
-    usermod -aG \<group\> \<user\>
+    usermod -aG <group> <user>
     
 # Determining the Kernel Version
 
