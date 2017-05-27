@@ -44,7 +44,7 @@
     
 - Add and remove from boot sequence:
     
-    systemctl enabkle <service_name>.service
+    systemctl enable <service_name>.service
     systemctl disable <service_name>.service
     
 - Reload changed configuration files:
