@@ -113,7 +113,7 @@
     
 # Updating `systemd-boot`
 
-- `systemd-boot` assumes the EFI System Partition is mounted on `/boot`, which is not true in our case (it's on `/esp` and `/boot` is `mount`-bound to `/boot`.
+- `systemd-boot` assumes the EFI System Partition is mounted on `/boot`, which is not true in our case (it's on `/esp` and `/boot` is `mount`-bound to `/boot`).
 - You have to pass `--path` to the update call:
         
         bootctl --path=/esp update
