@@ -19,6 +19,7 @@
 # Updating the System
     
     pacman -Syu
+    pacdiff
     
 # `vimdiff` Commands
 
