@@ -39,13 +39,13 @@
 # `systemd` Services
 - Start and stop:
     
-    systemctl start <service_name>.service
-    systemctl stop <service_name>.service
+    systemctl start \<service_name\>.service
+    systemctl stop \<service_name\>.service
     
 - Add and remove from boot sequence:
-    
-    systemctl enable <service_name>.service
-    systemctl disable <service_name>.service
+        
+        systemctl enable <service_name>.service
+        systemctl disable <service_name>.service
     
 - Reload changed configuration files:
     
