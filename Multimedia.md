@@ -114,6 +114,31 @@
 
 ## Emby for Kodi
 
-1. Create a source named `Kodi Emby` with the URL http://kodi.emby.media under Main Menu -> Settings -> File manager -> Add Source.
-2. Install the "Emby for Kodi" repository by navigating to System -> Add-ons -> Install from zip file and selecting `repository.emby.kodi-#.#.#.zip` from the Kodi Emby source.
-3. Install Emby by navigating to System -> Add-ons -> Install from repository -> Kodi Emby Addons -> Video add-ins.
+1. Enable installation of add-ons from unknown sources:
+    1. Navigate to Main Menu -> Settings -> System Settings -> Add-ons.
+    2. In the General category enable `Unknown sources` and agree to the pop-up.
+2. Add a source for the Emby for Kodi repository:
+    1. Navigate to Main Menu -> Settings -> File manager.
+    2. Click Add source.
+    3. Create a source named `Emby for Kodi (Source)` with the URL http://kodi.emby.media.
+3. Install the Emby for Kodi repository:
+    1. Navigate to Main Menu -> Add-ons and click Enter add-on browser.
+    2. Click Install from zip file.
+    2. Select "Emby for Kodi (Source)".
+    3. Select `repository.emby.kodi-X.X.X.zip` and click OK.
+4. Install the Emby for Kodi add-on:
+    1. Navigate to Main Menu -> Add-ons and click Enter add-on browser.
+    2. Click Install from repository.
+    3. Select "Kodi Emby Addons".
+    4. Select "Video add-ons".
+    5. Select "Emby".
+    6. Click "Install".
+5. Configure the Emby for Kodi add-on:
+    1. Click Manually add server:
+        - Server: http://localhost
+        - Port: 19115
+    2. Select your user.
+    3. Select `Native (Direct Paths)` as the Playback Mode.
+    4. Do not add Network credentials to allow Kodi to access your content.
+    5. Do not disable the Emby music library.
+    6. Emby for Kodi should perform the initial sync.
