@@ -90,7 +90,9 @@
         
     - Once you start the `kodi.service` you should see Kodi running on your TV. 
     - When you restart the server will automatically start Kodi.
-4. Install the "Emby for Kodi" Kodi plugin:
-    1. Create a source named `Kodi Emby` with the URL http://kodi.emby.media under System -> File Manager -> Add Source.
-    2. Install the "Emby for Kodi" repository by navigating to System -> Add-ons -> Install from zip file and selecting `repository.emby.kodi-#.#.#.zip` from the Kodi Emby source.
-    3. Install Emby by navigating to System -> Add-ons -> Install from repository -> Kodi Emby Addons -> Video add-ins.
+
+## Emby for Kodi
+
+1. Create a source named `Kodi Emby` with the URL http://kodi.emby.media under System -> File Manager -> Add Source.
+2. Install the "Emby for Kodi" repository by navigating to System -> Add-ons -> Install from zip file and selecting `repository.emby.kodi-#.#.#.zip` from the Kodi Emby source.
+3. Install Emby by navigating to System -> Add-ons -> Install from repository -> Kodi Emby Addons -> Video add-ins.
