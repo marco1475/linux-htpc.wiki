@@ -151,4 +151,4 @@
     - By default, the library type (movies, tv shows, etc.) determines how the files will be displayed in Kodi.
     - For mixed-content libraries you need to create video nodes that group files based on tags.
     - Custom skins (e.g. Aeon Nox), but not the default one, allow you to place links to video nodes in the main menu.
-    - Make sure you are creating links to the Main Menu -> Videos entries and not the Library Node Editor entries.
+    - Make sure you are creating links to the entries found in Main Menu -> Videos (i.e. the ones that show you the "directory" contents) and not the Library Node Editor entries (which should you the Library Node Editor page).
