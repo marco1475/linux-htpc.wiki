@@ -91,18 +91,14 @@
     - Once you start the `kodi.service` you should see Kodi running on your TV. 
     - When you restart the server will automatically start Kodi.
     - The Kodi home directory for the service is `/var/lib/kodi/.kodi`.
-
 4. In Kodi, navigate to Main Menu -> Settings -> System Settings and set the Options level from `Basic` to `Expert`.
 5. Configure video:
-
     - Navigate to Main Menu -> Settings -> System Settings -> Video.
     - In the General category:
         - Keep Monitor as `Default`.
         - Keep Display mode as `Full screen`.
         - Ensure the Resolution is `1920x1080p`.
-
 6. Configure audio:
-    
     - Navigate to Main Menu -> Settings -> System Settings -> Audio.
     - In the Audio Decoder category:
         - Click on Audio output device and select `HDA Intel, MEI Panasonic-TV on HDMI #2`. (You should hear menu sounds after you do this.)
@@ -111,7 +107,6 @@
         - Enable Allow passthrough.
         - As the Passthrough output device select `HDA Intel, MEI Panasonic-TV on HDMI #2`.
         - Enable Dolby Digital (AC3) capable receiver, Dolby Digital Plus (E-AC3) capable receiver, DTS capable receiver, TrueHD capable receiver, and DTS-HD capable receiver.
-
 7. Configure interface settings:
     - Navigate to Main Menu -> Settings -> Interface Settings -> Regional.
     - In the Unit Formats category:
