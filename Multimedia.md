@@ -112,6 +112,15 @@
         - As the Passthrough output device select `HDA Intel, MEI Panasonic-TV on HDMI #2`.
         - Enable Dolby Digital (AC3) capable receiver, Dolby Digital Plus (E-AC3) capable receiver, DTS capable receiver, TrueHD capable receiver, and DTS-HD capable receiver.
 
+7. Configure interface settings:
+    - Navigate to Main Menu -> Settings -> Interface Settings -> Regional.
+    - In the Unit Formats category:
+        - Region default format: USA (24h)
+        - Timezone country: United States
+        - Temperature Unit: C
+    - Navigate to Main Menu -> Settings -> Interface Settings -> Screensaver.
+        - Screensaver mode: Black
+
 ## Emby for Kodi
 
 1. Enable installation of add-ons from unknown sources:
