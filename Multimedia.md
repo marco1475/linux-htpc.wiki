@@ -90,6 +90,7 @@
         
     - Once you start the `kodi.service` you should see Kodi running on your TV. 
     - When you restart the server will automatically start Kodi.
+    - The Kodi home directory for the service is `/var/lib/kodi/.kodi`.
 
 ## Emby for Kodi
 
