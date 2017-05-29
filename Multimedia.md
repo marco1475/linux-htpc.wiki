@@ -142,3 +142,9 @@
     4. Do not add Network credentials to allow Kodi to access your content.
     5. Do not disable the Emby music library.
     6. Emby for Kodi should perform the initial sync.
+6. Create Kodi video nodes for each Emby library:
+    - All files provided by Emby are tagged with the Emby library name in Kodi.
+    - By default, the library type (movies, tv shows, etc.) determines how the files will be displayed in Kodi.
+    - For mixed-content libraries you need to create video nodes that group files based on tags.
+    - Custom skins (e.g. Aeon Nox), but not the default one, allow you to place links to video nodes in the main menu.
+    - Make sure you are creating links to the Main Menu -> Videos entries and not the Library Node Editor entries.
