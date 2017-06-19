@@ -80,6 +80,10 @@
     
     ssh -p port user@server-address
     
+# Copying using SCP
+    
+    scp -P port <local/file> user@remote.example.com:/remote/file
+    
 # Connecting to an IRC channel using `irssi`:
     
     /connect chat.freenode.net
