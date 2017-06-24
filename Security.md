@@ -327,5 +327,5 @@ Ideally you want to create your master key and all subkeys on an offline, air-ga
         
         pub   rsa4096 2017-06-18 [C] [expires: 2018-06-18]
               MASTER_KEY
-	uid                      Marek Vojtko <marek@vojtko.com>
+        uid   <UserID>
         
