@@ -133,6 +133,14 @@
     - The private SSH key should have permissions `700`, so it's readable by only the user.
     - On Windows, use [`PuTTYgen`](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html) to convert the `id_rsa` key to a `.ppk` key usable with [`PuTTY`](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html). 
         
+2. Copy the public key (`id_rsa.pub`) to the remote machine and add it to that machine's user's `~/.ssh/authorized_keys` file.
+        
+        ~/.ssh/authorized_keys << id_rsa.pub
+        
+3. Copy the private key (`id_rsa`) to the local machine's `~/.ssh` directory and use it connect to the remote machine:
+        
+        ssh -p <port> <user>@<remote-machine>
+        
 ## Adding Two-factor Authentication
 
 1. Install the `libpam-google-authenticator` package from the [AUR](https://aur.archlinux.org/packages/libpam-google-authenticator/).
