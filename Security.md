@@ -120,7 +120,7 @@
         
         systemctl enable fail2ban.service
         
-# SSH Keys
+# Secure Shell
 
 ## Creating Keys
 
@@ -174,4 +174,4 @@
     - However, using the "key' authentication mode will fail, because it doesn't answer the server's second, interactive prompt for the Google Authenticator passcode.
     - The solution is to use an SSH authentication agent (e.g. [`Pageant`](http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html)) to provide the key automatically and then select the "interactive" authentication mode, which will ask you for the Google Authenticator passcode.
 
-# OpenPGP Keys
+# Pretty Good Privacy
