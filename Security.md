@@ -310,3 +310,22 @@ Ideally you want to create your master key and all subkeys on an offline, air-ga
         echo "default-preference-list SHA512 SHA384 SHA256 SHA224 AES256 AES192 AES CAST5 ZLIB BZIP2 ZIP Uncompressed" >> .gnupg/gpg.conf
         
 ## Generate the master key
+
+1. Start the `gpg` utility in expert mode:
+        
+        gpg --expert --full-gen-key
+        
+2. Select option `(8) RSA (set your own capabilities)`.
+3. Using the toggles `s`, `e`, and `a` change the `Current allowed actions` to just `Certify` and quit (`q`) when done.
+4. Select a keysize of `4096`.
+    - The individual subkeys can have a max. keysize of 2048 because of Yubikey restrictions, but the master key can be of any size.
+5. Select a 1-year validity period (`1y`).
+6. Construct a user ID based on your name and e-mail address.
+7. Enter a passphrase.
+8. Generate a lot of entropy.
+9. The master key should like something like this (with `MASTER_KEY` being the keys identifier):
+        
+        pub   rsa4096 2017-06-18 [C] [expires: 2018-06-18]
+              MASTER_KEY
+	uid                      Marek Vojtko <marek@vojtko.com>
+        
