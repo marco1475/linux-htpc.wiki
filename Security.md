@@ -261,7 +261,7 @@ Ideally you want to create your master key and all subkeys on an offline, air-ga
             
             sudo apt-get install scdaemon opensc pcsc-tools
             
-    3. Download the `[ykpersonalize](http://yubico.github.io/yubikey-personalization/releases.html)` tool.
+    3. Download the [ykpersonalize](http://yubico.github.io/yubikey-personalization/releases.html) tool.
 4. Disconnect from the internet and disable networking altogether.
 5. Set each Yubikey's eject flag to `82` to enable `OTP and CCID` compatibility:
         
@@ -355,11 +355,12 @@ Ideally you want to create your master key and all subkeys on an offline, air-ga
 7. The master key should like something like this (with `MASTER_KEY` and `ENCRYPTION_KEY` being the keys' identifiers):
         
         sec  rsa4096/<MASTER_KEY>
-	     created: <date>  expires: <date>  usage: C   
-	     trust: ultimate      validity: ultimate
-	ssb  rsa2048/<ENCRYPTION_KEY>
-	     created: <date>  expires: <date>  usage: E   
-	[ultimate] (1). <UserID>
+             created: <date>  expires: <date>  usage: C   
+             trust: ultimate      validity: ultimate
+        ssb  rsa2048/<ENCRYPTION_KEY>
+             created: <date>  expires: <date>  usage: E   
+        [ultimate] (1). <UserID>
+        
 8. Save the master key:
         
         gpg> save
