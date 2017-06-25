@@ -624,9 +624,16 @@ All these private keys share the same public key (the master key's). The public 
         
 ## Sources
 
-Sources:
-[[1]](https://alexcabal.com/creating-the-perfect-gpg-keypair/)
-https://www.esev.com/blog/post/2015-01-pgp-ssh-key-on-yubikey-neo/
-https://forum.yubico.com/viewtopic.php?f=26&t=1171
-https://blog.josefsson.org/2014/06/23/offline-gnupg-master-key-and-subkeys-on-yubikey-neo-smartcard/
-https://florin.myip.org/blog/easy-multifactor-authentication-ssh-using-yubikey-neo-tokens
+[\[0\]](https://alexcabal.com/creating-the-perfect-gpg-keypair/)
+[\[1\]](https://www.esev.com/blog/post/2015-01-pgp-ssh-key-on-yubikey-neo/)
+[\[2\]](https://forum.yubico.com/viewtopic.php?f=26&t=1171)
+[\[3\]](https://blog.josefsson.org/2014/06/23/offline-gnupg-master-key-and-subkeys-on-yubikey-neo-smartcard/)
+[\[4\]](https://www.jfry.me/articles/2015/gpg-smartcard/)
+[\[5\]](https://florin.myip.org/blog/easy-multifactor-authentication-ssh-using-yubikey-neo-tokens)
+[\[6\]](https://karlgrz.com/2fa-gpg-ssh-keys-with-pass-and-yubikey-neo/)
+[\[7\]](https://ocramius.github.io/blog/yubikey-for-ssh-gpg-git-and-local-login/)
+[\[8\]](https://rnorth.org/gpg-and-ssh-with-yubikey-for-mac)
+[\[9\]](https://github.com/drduh/YubiKey-Guide)
+[\[10\]](https://www.preining.info/blog/2016/04/gnupg-subkeys-yubikey/)
+[\[11\]](https://www.isi.edu/~calvin/yubikeyssh.htm)
+[\[12\]](https://gpgtools.tenderapp.com/discussions/problems/4133-how-do-i-automatically-start-gpg-agent-for-use-with-ssh)
