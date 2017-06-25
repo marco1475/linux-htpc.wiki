@@ -523,7 +523,7 @@ All these private keys share the same public key (the master key's). The public 
 
 ### macOS
 
-1. Install [GPGTools|https://gpgtools.org/] and log out and back in.
+1. Install [GPGTools](https://gpgtools.org/) and log out and back in.
 2. Add the following to your `~/.bashrc`:
         
         if [ -f "${HOME}/.gpg-agent-info" ]; then
