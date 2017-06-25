@@ -285,8 +285,7 @@ All these private keys share the same public key (the master key's). The public 
     4. Type `admin` to enable administrator commands.
     5. Change the user and admin passwords:
         
-        **The default administrator PIN is 12345678.**
-        **The default user PIN is 123456.**
+        **The default administrator PIN is 12345678. The default user PIN is 123456.**
         
         1. Type `passwd` and hit `Enter`.
         2. Select option `1 - change PIN` to change the user PIN.
@@ -480,4 +479,22 @@ All these private keys share the same public key (the master key's). The public 
         
 7. The master key, stored on the encrypted USB drive, now has no encryption, signing, or authentication subkeys, because all of them have been moved to the Yubikey.
 
-## Distribute the Master Public Key
+## Save and Distribute the Master Public Key
+
+1. Start `gpg` utility and edit the master key:
+        
+        gpg --edit-key <MASTER_KEY>
+        
+2. Use the `keyserver` command to enter the URL of the server where your public key can be found, e.g. https://marek.vojtko.com/static/<MASTER_KEY>.asc
+3. Verify that everything is correct using the `showpref` command.
+4. Save the master key by typing `save`.
+5. Backup the public key:
+        
+        gpg --armor --export <MASTER_KEY> > /media/ubuntu/BACKUP/<MASTER_KEY>.asc
+        
+6. Upload the public key to the keyserver:
+        
+        scp /media/ubuntu/BACKUP/<MASTER_KEY>.asc <user>@<server>:public_html/static/<MASTER_KEY>.asc
+        gpg --keyserver http://pgp.mit.edu --send-key <MASTER_KEY>
+        
+7. Add the public key to each Yubikey:
