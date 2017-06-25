@@ -534,7 +534,7 @@ All these private keys share the same public key (the master key's). The public 
         fi
         
     - Note that a macOS Terminal is an **interactive** shell, which by default sources `~/.bash_profile`, not `~/.bashrc`.
-    - See Common Tasks for how to make interactive shells source `~/.bashrc` files.
+    - See [Common Tasks](#common-tasks) for how to make interactive shells source `~/.bashrc` files.
 3. Add the following to your `~/.gnupg/gpg-agent.conf` file:
         
         pinentry-program /usr/local/MacGPG2/libexec/pinentry-mac.app/Contents/MacOS/pinentry-mac
