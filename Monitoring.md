@@ -38,9 +38,9 @@
         
     - Set the correct file permissions for `/etc/msmtprc`, otherwise `msmtp` will fail:
             
-            chmod 600 /etc/msmtprc
+            chmod 644 /etc/msmtprc
             
-    - To be able to use GMail's SMTP server you need to allow "Less Secure Apps" in `Settings` > `Security`.
+    - To be able to use GMail's SMTP server you either need to allow "Less Secure Apps" in `Settings` > `Security` or enable 2-factor authentication and use an app password.
 3. Create the `/etc/aliases` configuration file:
         
         root: marco1475@gmail.com
