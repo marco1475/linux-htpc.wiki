@@ -622,3 +622,11 @@ All these private keys share the same public key (the master key's). The public 
         debug1: Offering RSA public key: cardno:123456789001
         debug1: Server accepts key: pkalg rsa-sha2-512 blen 279
         
+## Sources
+
+Sources:
+[[1]](https://alexcabal.com/creating-the-perfect-gpg-keypair/)
+https://www.esev.com/blog/post/2015-01-pgp-ssh-key-on-yubikey-neo/
+https://forum.yubico.com/viewtopic.php?f=26&t=1171
+https://blog.josefsson.org/2014/06/23/offline-gnupg-master-key-and-subkeys-on-yubikey-neo-smartcard/
+https://florin.myip.org/blog/easy-multifactor-authentication-ssh-using-yubikey-neo-tokens
