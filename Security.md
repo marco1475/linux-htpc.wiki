@@ -506,7 +506,7 @@ All these private keys share the same public key (the master key's). The public 
     2. Type `admin` to enable administrator commands.
     3. Type `url` to enter the URL where the public key can be retrieved.
     4. Type `quit` to exit.
-8. Generate the SSH public key from the master key's public key:
+8. Generate the SSH public key from the master key-pair's public key:
         
         ssh-add -L > /media/ubuntu/BACKUP/<MASTER_KEY>.pub
         
@@ -524,3 +524,86 @@ All these private keys share the same public key (the master key's). The public 
 ### macOS
 
 ### Linux
+
+### Common
+
+1. Insert the Yubikey.
+2. Import the master key-pair's public key.
+    1. Either by manually importing from a file:
+            
+            gpg --import < <MASTER_KEY>.asc
+            
+    2. Or by fetching it from the URL encoded on the Yubikey:
+            
+            gpg --card-edit
+            gpg/card> fetch
+            gpg/card> quit
+            
+3. Populate the local keyring with stub keys that point to the Yubikey:
+        
+        gpg --card-status
+        
+4. The output should be similar to this:
+        
+        Reader ...........: Yubico Yubikey NEO OTP U2F CCID 00 00
+        Application ID ...: <applicationID>
+        Version ..........: 2.0
+        Manufacturer .....: Yubico
+        Serial number ....: <serialNumber>
+        Name of cardholder: <name>
+        Language prefs ...: <lang>
+        Sex ..............: <sex>
+        URL of public key : <url>
+        Login data .......: [not set]
+        Signature PIN ....: forced
+        Key attributes ...: rsa2048 rsa2048 rsa2048
+        Max. PIN lengths .: 127 127 127
+        PIN retry counter : 3 3 3
+        Signature counter : 1
+        Signature key ....: 1234 5678 9ABC DEF0 0001  1234 5678 9ABC DEF0 0001
+              created ....: <date> <time>
+        Encryption key....: 1234 5678 9ABC DEF0 0002  1234 5678 9ABC DEF0 0002
+              created ....: <date> <time>
+        Authentication key: 1234 5678 9ABC DEF0 0003  1234 5678 9ABC DEF0 0003
+              created ....: <date> <time>
+        General key info..: sub  rsa2048/<SIGNING_KEY1> <date> <UserID>
+        sec#  rsa4096/<MASTER_KEY>           created: <date>  expires: <date>
+        ssb>  rsa2048/<ENCRYPTION_KEY>       created: <date>  expires: <date>
+                                             card-no: 1234 56789001
+        ssb>  rsa2048/<SIGNING_KEY1>         created: <date>  expires: <date>
+                                             card-no: 1234 56789001
+        ssb>  rsa2048/<AUTHENTICATION_KEY1>  created: <date>  expires: <date>
+                                             card-no: 1234 56789001
+        ssb>  rsa2048/<SIGNING_KEY2>         created: <date>  expires: <date>
+                                             card-no: 1234 56789001
+        ssb>  rsa2048/<AUTHENTICATION_KEY2>  created: <date>  expires: <date>
+                                             card-no: 1234 56789001
+        
+    - The `#` next to the master key means that the private (secret) key is not present (because it is safely stored on a separate, encrypted USB drive).
+5. Set the local keyring to trust the master key.
+    1. Start `gpg` utility and edit the master key:
+            
+            gpg --edit-key <MASTER_KEY>
+            
+    2. Use the `trust` command to select the trust level `5 ...`.
+    3. Type `quit` and hit `Enter` to exit the `gpg` utility.
+6. Edit your `~/.gnupg/gpg-agent.conf` file:
+        
+        enable-ssh-support
+        pinentry-program /usr/bin/pinentry-curses
+        default-cache-ttl 60
+        max-cache-ttl 120
+        write-env-file
+        use-standard-socket
+        
+7. Replace `ssh-agent` with `gpg-agent`:
+        
+        pkill ssh-agent ; pkill gpg-agent ; eval $(gpg-agent --daemon --enable-ssh-support --use-standard-socket --log-file ~/.gnupg/gpg-agent.log --write-env-file)
+        
+8. If everything is set up correctly, you should see the following output when connecting via `ssh` (using the `-v` flag):
+        
+        debug1: Authentications that can continue: publickey,keyboard-interactive
+        debug1: Next authentication method: publickey
+        debug1: Offering RSA public key: cardno:123456789001
+        debug1: Server accepts key: pkalg rsa-sha2-512 blen 279
+        
