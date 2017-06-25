@@ -90,6 +90,16 @@
     /msg NickServ idenfity marco1475 \<password\>
     /join #archlinux
     
+# Sourcing `~/.bashrc` fron an interactive console
+
+- Non-interactive consoles (most Linux-ones) source `~/.bashrc`.
+- Interactive consoles (e.g. macOS' Terminal) source `~/.bash_profile`.
+- To solve this problem make `~/.bash_profile` source `~/.bashrc`:
+        
+        if [ -f ~/.bashrc ]; then
+            . ~/.bashrc;
+        fi
+        
 # Securely wiping a disk
 
     dd if=/dev/urandom of=/dev/sdX bs=512
