@@ -523,6 +523,22 @@ All these private keys share the same public key (the master key's). The public 
 
 ### macOS
 
+1. Install [GPGTools|https://gpgtools.org/] and log out and back in.
+2. Add the following to your `~/.bashrc`:
+        
+        if [ -f "${HOME}/.gpg-agent-info" ]; then
+            . "${HOME}/.gpg-agent-info"
+            export GPG_AGENT_INFO
+            export SSH_AUTH_SOCK
+            export SSH_AGENT_PID
+        fi
+        
+    - Note that a macOS Terminal is an **interactive** shell, which by default sources `~/.bash_profile`, not `~/.bashrc`.
+    - See Common Tasks for how to make interactive shells source `~/.bashrc` files.
+3. Add the following to your `~/.gnupg/gpg-agent.conf` file:
+        
+        pinentry-program /usr/local/MacGPG2/libexec/pinentry-mac.app/Contents/MacOS/pinentry-mac
+        
 ### Linux
 
 ### Common
@@ -590,7 +606,6 @@ All these private keys share the same public key (the master key's). The public 
 6. Edit your `~/.gnupg/gpg-agent.conf` file:
         
         enable-ssh-support
-        pinentry-program /usr/bin/pinentry-curses
         default-cache-ttl 60
         max-cache-ttl 120
         write-env-file
