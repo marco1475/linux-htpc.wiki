@@ -222,7 +222,7 @@ You want to generate the following keys:
 
 PGP keys generated on the YubiKey cannot be copied off of the device, which makes them YubiKey-specific. The encryption subkey should be locally-generated and copied to each Yubikey so other people have only a single encryption key to target for you. The signing and authentication keys should be generated on each Yubikey and be Yubikey-specific.
 
-A `gpg`-like output of the desired state:
+A `gpg`-like output of the desired state (with a main and a backup Yubikey):
 
     sec  rsa4096/<MASTER_KEY>
          created: <date>  expires: <date>  usage: C   
@@ -247,6 +247,12 @@ A `gpg`-like output of the desired state:
 
 Ideally you want to create your master key and all subkeys on an offline, air-gapped machine and generate them directly onto the encrypted USB drive that will be used as the master key backup.
 
+The master key backup will contain the master key's private (secret) key, its revocation certificate, the encryption subkey's private (secret) key, and the two private RSA keys (one for the master key and one for the encryption key) that are automatically generated. These private keys should never leave the encrypted USB drive.
+
+The signing and authentication private keys are generated on the Yubikeys and cannot be extracted.
+
+All these private keys share the same public key (the master key's). The public key should be distributed to a location where others can find it. This location should be embedded in the PGP key itself so others will know where to get the key with the most up-to-date signatures, subkeys, and revocations.
+
 ## Preparing the Environment
 
 1. Boot into a LiveCD environment (in this case, `Ubuntu 17.04 (Zesty Zapus)`).
@@ -263,46 +269,70 @@ Ideally you want to create your master key and all subkeys on an offline, air-ga
             
     3. Download the [ykpersonalize](http://yubico.github.io/yubikey-personalization/releases.html) tool.
 4. Disconnect from the internet and disable networking altogether.
-5. Set each Yubikey's eject flag to `82` to enable `OTP and CCID` compatibility:
+5. Prepare each Yubikey:
+    1. Plug in the Yubikey.
+    2. Set the eject flag to `82` to enable `OTP and CCID` compatibility:
+            
+            ykpersonalize -m86
+            
+        - This can also be achieved using the GUI Yubikey NEO Manager, available for Windows and macOS.
+    3. Start the `gpg` utility in smartcard-editing mode:
+            
+            gpg --card-edit
+            
+        - In the print out take note of the `Signature PIN ....:` field.
+        - The following commands should be entered in the `gpg/card>` prompt.
+    4. Type `admin` to enable administrator commands.
+    5. Change the user and admin passwords:
         
-        ykpersonalize -m86
+        **The default administrator PIN is 12345678.**
+        **The default user PIN is 123456.**
         
-6. Plug in the USB drive where you wish to store the master key.
-7. Encrypt the USB drive.
-    1. Determine the label of the USB drive:
+        1. Type `passwd` and hit `Enter`.
+        2. Select option `1 - change PIN` to change the user PIN.
+        3. Select option `3 - change Admin PIN` to change the administrator PIN.
+        4. Type `q` and hit `Enter` to exit `passwd` mode.
+    6. If the `Signature PIN ....:` is set to `not forced`, force is on by typing `forcesig` and hitting `Enter`.
+    7. Set the card information by using the `name`, `sex`, and `lang` commands.
+    8. Type `quit` to exit.
+    9. Unplug the Yubikey.
+6. Encrypt the USB drive where you wish to store the master key.
+    1. Plug in the USB drive.
+    2. Determine the label of the USB drive:
             
             lsblk
             
         - Be aware that the LiveCD installation is running off of a different USB drive; do not confuse them!
-    2. Start the `fdisk` partitioning utility:
+    3. Start the `fdisk` partitioning utility:
             
             sudo fdisk /dev/sdX
             
         - If there are any partitions present remove them by creating a new, empty GUID partition table (`o`) and writing it to disk (`w`).
-    3. Create a new partition.
+    4. Create a new partition.
         1. Press `n` and hit `Enter` to create a new partition.
         2. Press `Enter` to create a primary partition.
         3. Press `Enter` to accept the default partition number (in this case 1).
         4. Press `Enter` again to accept the default first sector (in this case 2048).
         5. Press `Enter` again to accept the default last sector.
         5. Press `w` to write the partition table to disk.
-    4. Create a LUKS container on the new partition:
+    5. Create a LUKS container on the new partition:
             
             sudo cryptsetup luksFormat /dev/sdX1
             
-    5. Open the LUKS container:
+    6. Open the LUKS container:
             
             sudo cryptsetup luksOpen /dev/sdX1 encrypted-backup
             
-    6. Create a filesystem within the LUKS container:
+    7. Create a filesystem within the LUKS container:
             
             sudo mkfs.ext3 /dev/mapper/encrypted-backup -L BACKUP
             
-    7. Close the LUKS container:
+    8. Close the LUKS container:
             
             sudo cryptsetup luksClose encrypted-backup
             
-8. Unplug the USB drive and plug it back in.
+    9. Unplug the USB drive.
+8. Plug in the USB drive where you wish to store the master key.
     - The LiveCD environment should recognize the encrypted partition, ask you for the password, and automatically mount it under `/media/ubuntu/BACKUP`.
 9. Ensure that the generated keys will be stored on the encrypted USB drive:
         
@@ -448,4 +478,6 @@ Ideally you want to create your master key and all subkeys on an offline, air-ga
         
         gpg> save
         
-7. The master key, stored on the encrypted USB drive, now has not encryption, signing, or authentication subkeys, because all of them have been moved to the Yubikey.
+7. The master key, stored on the encrypted USB drive, now has no encryption, signing, or authentication subkeys, because all of them have been moved to the Yubikey.
+
+## Distribute the Master Public Key
