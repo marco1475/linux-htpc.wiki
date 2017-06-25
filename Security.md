@@ -497,4 +497,30 @@ All these private keys share the same public key (the master key's). The public 
         scp /media/ubuntu/BACKUP/<MASTER_KEY>.asc <user>@<server>:public_html/static/<MASTER_KEY>.asc
         gpg --keyserver http://pgp.mit.edu --send-key <MASTER_KEY>
         
-7. Add the public key to each Yubikey:
+7. Add the public key URL to each Yubikey:
+    1. Start the `gpg` utility in smartcard-editing mode:
+            
+            gpg --card-edit
+            
+        - The following commands should be entered in the `gpg/card>` prompt.
+    2. Type `admin` to enable administrator commands.
+    3. Type `url` to enter the URL where the public key can be retrieved.
+    4. Type `quit` to exit.
+8. Generate the SSH public key from the master key's public key:
+        
+        ssh-add -L > /media/ubuntu/BACKUP/<MASTER_KEY>.pub
+        
+    - Add this public key to a server's `.ssh/authorized_keys` file to connect to it using the Yubikey's authentication key.
+9. Remove the `.gnupg` symlink:
+        
+        rm .gnupg
+        
+9. Eject the encrypted USB drive (in the UI) and store it in a safe, air-gapped location.
+
+## Setting Up a Client
+
+### Windows
+
+### macOS
+
+### Linux
