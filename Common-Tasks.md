@@ -63,6 +63,10 @@
     
     usermod -aG <group> <user>
     
+# Adding a New Group
+    
+    groupadd <group>
+    
 # Determining the Kernel Version
 
     uname -r
