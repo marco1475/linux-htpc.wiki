@@ -155,7 +155,7 @@
 
 # File Permissions for Emby and Kodi
 
-Both Emby and Kodi create their own users (`emby` and `kodi` respectively) as well as groups (`emby` and `kodi` respectively). However, they will need to access the same media files, especially if Kodi will use "native playback".
+Both Emby and Kodi create their own users (`emby` and `kodi` respectively) as well as groups (`emby` and `kodi` respectively). However, Emby requires the ownership of any files it manages, while Kodi needs read rights for "native playback".
 
 1. Create a new `media` group:
         
@@ -168,8 +168,8 @@ Both Emby and Kodi create their own users (`emby` and `kodi` respectively) as we
         usermod -aG media kodi
         usermod -aG media mpd
         
-3. Change the ownership of your media files to `<user>:media` and apply the correct user permissions:
+3. Change the ownership of your media files to `emby:media` and apply the correct user permissions:
         
-        chown -R <user>:media <path>
+        chown -R emby:media <path>
         chmod -R 750 <path>
         
