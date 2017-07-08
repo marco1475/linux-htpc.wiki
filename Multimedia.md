@@ -152,3 +152,24 @@
     - For mixed-content libraries you need to create video nodes that group files based on tags.
     - Custom skins (e.g. Aeon Nox), but not the default one, allow you to place links to video nodes in the main menu.
     - Make sure you are creating links to the entries found in Main Menu -> Videos (i.e. the ones that show you the "directory" contents) and not the Library Node Editor entries (which should you the Library Node Editor page).
+
+# File Permissions for Emby and Kodi
+
+Both Emby and Kodi create their own users (`emby` and `kodi` respectively) as well as groups (`emby` and `kodi` respectively). However, they will need to access the same media files, especially if Kodi will use "native playback".
+
+1. Create a new `media` group:
+        
+        groupadd media
+        
+2. Add the user, as well as the `emby` and `kodi` users to the `media` group:
+        
+        usermod -aG media <user>
+        usermod -aG media emby
+        usermod -aG media kodi
+        usermod -aG media mpd
+        
+3. Change the ownership of your media files to `<user>:media` and apply the correct user permissions:
+        
+        chown -R <user>:media <path>
+        chmod -R 750 <path>
+        
