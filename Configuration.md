@@ -51,7 +51,7 @@
         
 3. Test that it is working:
         
-        /usr/bin/echo "Hello" | /usr/bin/sendmail <e-mail@address>
+        /usr/bin/echo "/usr/bin/echo 'Test At' | /usr/bin/sendmail <e-mail address>" | /usr/bin/at now + 1 minute
         
 
 # wget
