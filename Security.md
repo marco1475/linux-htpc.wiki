@@ -527,8 +527,12 @@ All these private keys share the same public key (the master key's). The public 
     2. Under the `GPG Agent` tab, enable `enable-putty-support`.
     3. Restart the GPG agent.
 3. Add your public key to Kleopatra or GPA.
-4. Connect using PuTTY. 
-
+4. If you are using PuTTY, you can just connect via SSH and you should be prompted for the PIN.
+5. If you are using Cygwin, make sure that `gpg` is **not** installed, install `ssh-pageant`, and add the following to your `~/.bashrc` file:
+        
+        # ssh-pageant
+        eval $(/usr/bin/ssh-pageant -r -a "/tmp/.ssh-pageant-$USERNAME")
+        
 ### macOS
 
 1. Install [GPGTools](https://gpgtools.org/) and log out and back in.
