@@ -38,6 +38,22 @@
 3. Make `updatedb` run every few hours:
     - **TODO!!!**
 
+# at
+
+1. Install the `at` package:
+        
+        pacman -S at
+        
+2. Start the `atd` daemon and enable it on boot:
+        
+        systemctl start atd.service
+        systemctl enable atd.service
+        
+3. Test that it is working:
+        
+        /usr/bin/echo "Hello" | /usr/bin/sendmail <e-mail@address>
+        
+
 # wget
 
 1. Install the `wget` package:
