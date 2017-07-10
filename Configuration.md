@@ -35,8 +35,7 @@
         
         updatedb
         
-3. Make `updatedb` run every few hours:
-    - **TODO!!!**
+3. By default `updatedb` installs a timer (`/usr/lib/systemd/system/updatedb.timer`) that runs it daily.
 
 # at
 
@@ -86,7 +85,7 @@
         
 2. Configure the SSH daemon (`sshd`) by modifying `/etc/ssh/sshd_config`:
         
-        Port 6622
+        Port 22
         PermitRootLogin no
         ChallengeResponseAuthentication no
         Banner /etc/issue
@@ -101,7 +100,7 @@
             
             [Socket]
             ListenStream=
-            ListenStream=6622
+            ListenStream=22
             
         - The first `ListenStream=` line is needed to prevent SSH from listening on the default port 22.
     3. Start and enable the service:
@@ -150,6 +149,6 @@
                 
         - Don't forget to update `iptables` accordingly:
                 
-                iptables -A PREROUTING -t raw -p tcp --dport 6621 -j CT --helper ftp
+                iptables -A PREROUTING -t raw -p tcp --dport 21 -j CT --helper ftp
                 iptables-save > /etc/iptables/iptables.rules
                 
