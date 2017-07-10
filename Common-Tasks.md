@@ -41,13 +41,13 @@
 # Determining the Size on Disk
 
 - List of file and directory sizes in human-readable format:
-    
-    du -ah <directory>
-    
+        
+        du -ah <directory>
+        
 - Total size of a directory:
-    
-    du -sh <directory>
-    
+        
+        du -sh <directory>
+        
 
 # `systemd` Services
 - Start and stop:
