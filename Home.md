@@ -12,7 +12,6 @@ This Wiki contains all information (instructions, command snippets, and files) n
 10. [Common Tasks](Common-Tasks)
 
 ToDo:
-- `updatedb` cron
 - `iptables` doesn't seem to work
 
 Ports:  
