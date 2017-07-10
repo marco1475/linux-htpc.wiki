@@ -38,6 +38,17 @@
 
 - `diff obtain` and `diff put` are relative to the current split window, i.e. `obtain` copies from the other window to the current window and `put` copies from the current window to the other window.
 
+# Determining the Size on Disk
+
+- List of file and directory sizes in human-readable format:
+    
+    du -ah <directory>
+    
+- Total size of a directory:
+    
+    du -sh <directory>
+    
+
 # `systemd` Services
 - Start and stop:
         
@@ -124,14 +135,15 @@
         lsblk -no name,partuuid
         ls -l /dev/disk/by-partuuid/
         
-# Open and Closing an Encrypted Partition (with LUKS)
-
+# Opening and Closing an Encrypted Partition (with LUKS)
+    
     cryptsetup open --type luks /dev/sdaX <dev-mapper-name>
     
 - The partition appears under `/dev/mapper/<dev-mapper-name>`
     
     cryptsetup close <dev-mapper-name>
     
+
 # Updating `systemd-boot`
 
 - `systemd-boot` assumes the EFI System Partition is mounted on `/boot`, which is not true in our case (it's on `/esp` and `/boot` is `mount`-bound to `/boot`).
