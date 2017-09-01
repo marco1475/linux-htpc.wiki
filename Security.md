@@ -533,6 +533,8 @@ All these private keys share the same public key (the master key's). The public 
         # ssh-pageant
         eval $(/usr/bin/ssh-pageant -r -a "/tmp/.ssh-pageant-$USERNAME")
         
+6. If you reboot your machine, make sure to run Kleopatra (or GPA) once to load the certificate into the GPG agent.
+
 ### macOS
 
 1. Install [GPGTools](https://gpgtools.org/) and log out and back in.
