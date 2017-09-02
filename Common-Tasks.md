@@ -124,7 +124,18 @@
         
         kill -USR1 $(pgrep dd)
 
+# Fixing RAID Array Errors
+
+- If `/sys/block/md0/md/mismatch_cnt` contains anything other than `0` you need to repair your RAID array.
+- Instead of setting `/sys/block/md0/md/sync_action` to `check`, set it to `repair`:
+        
+        echo check > /sys/block/mdX/md/sync_action
+        
+    - You will have to do this as `root`, just `sudo` won't do.
+    - You can monitor the repair (or check) progress by using `cat /proc/mdstat`.
+
 # Getting the Unique Identifiers
+
 - `UUID`s:
         
         lsblk -no name,uuid
