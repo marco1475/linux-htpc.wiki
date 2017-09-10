@@ -506,7 +506,7 @@ All these private keys share the same public key (the master key's). The public 
     2. Type `admin` to enable administrator commands.
     3. Type `url` to enter the URL where the public key can be retrieved.
     4. Type `quit` to exit.
-8. Generate the SSH public key from the master key-pair's public key:
+8. Generate the SSH public key from the master key-pair's public key (TODO: I think this applies to the currently plugged-in Yubikey only):
         
         ssh-add -L > /media/ubuntu/BACKUP/<MASTER_KEY>.pub
         
