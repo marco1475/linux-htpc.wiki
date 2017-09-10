@@ -511,6 +511,15 @@ All these private keys share the same public key (the master key's). The public 
         ssh-add -L > /media/ubuntu/BACKUP/<MASTER_KEY>.pub
         
     - Add this public key to a server's `.ssh/authorized_keys` file to connect to it using the Yubikey's authentication key.
+    - TODO: Getting the SSH public keys from each individual Yubikey by following the "client" setup on Linux:
+        1. Insert Yubikey.
+        2. Import public key into a brand-new keychain.
+        3. Do `gpg --card-status` to populate the secret keys.
+        4. Set the master key's trust.
+        5. Set up `.gpg-agent.conf`.
+        6. Replace `ssh-agent` with `gpg-agent`.
+        7. Only then will you be able to call `ssh-add -l` to see the **currently plugged-in** Yubikey's private SSH key and, conversely, call `ssh-add -L` to get the key's public SSH key that you can add to your server's `.ssh/authorized_keys` file.
+        8. For some reason the public SSH key generated from the master key does not allow authentication with the Yubikey subkeys.
 9. Remove the `.gnupg` symlink:
         
         rm .gnupg
