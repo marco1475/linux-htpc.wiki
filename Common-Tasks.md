@@ -10,7 +10,7 @@
     
 - The `ls` command lists 7 metadata fields:
     
-    <info> <hardlinks> <owner> <group> <size> <modified> <name>
+        <info> <hardlinks> <owner> <group> <size> <modified> <name>
     
     - `info` includes:
         - file type (`-` for normal file, `d` for directory, `p` for named pipe, and `l` for symbolic link), and
