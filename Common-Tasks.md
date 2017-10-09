@@ -12,9 +12,7 @@
     
         <info> <hardlinks> <owner> <group> <size> <modified> <name>
     
-    - `info` includes:
-        - file type (`-` for normal file, `d` for directory, `p` for named pipe, and `l` for symbolic link), and
-        - permission triples for owner, group, and others.
+    - `info` includes the file type (`-` for normal file, `d` for directory, `p` for named pipe, and `l` for symbolic link), and permission triples for `owner`, `group`, and `others`.
 
 # Installing a Package
     
