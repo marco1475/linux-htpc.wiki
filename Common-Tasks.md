@@ -8,6 +8,13 @@
     Write   2
     Execute 1
     
+- The `ls` command lists 7 metadata fields:
+    
+    <info> <hardlinks> <owner> <group> <size> <modified> <name>
+    
+- `info` includes:
+    - file type (`-` for normal file, `d` for directory, `p` for named pipe, and `l` for symbolic link), and
+    - permission triples for owner, group, and others.
 # Installing a Package
     
     pacman -S <package_name>
