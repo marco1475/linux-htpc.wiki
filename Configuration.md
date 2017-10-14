@@ -199,7 +199,11 @@
         git commit -m <message>
         
     - `<message>` is your custom commit message.
-6. Garbage-collect your `/etc` repository to save space:
+6. (Optional) Push your local repository to the remote repository:
+        
+        git push -u origin master
+        
+7. Garbage-collect your `/etc` repository to save space:
         
         git gc
         
