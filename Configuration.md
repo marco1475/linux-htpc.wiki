@@ -152,3 +152,54 @@
                 iptables -A PREROUTING -t raw -p tcp --dport 21 -j CT --helper ftp
                 iptables-save > /etc/iptables/iptables.rules
                 
+# etckeeper
+
+[etckeeper](https://etckeeper.branchable.com/) is a collection of tools to let `/etc` be stored in a git, mercurial, bazaar or darcs repository.
+
+0. Since `/etc` is not user-readable, the following steps should be done as `root`.
+1. Install `etckeeper`:
+        
+        pacman -S etckeeper
+        
+2. Configure git:
+    1. Set up the user configuration file (`~/.gitconfig`):
+            
+            git config --global user.name "Babylon 5 Server"
+            git config --global user.email "babylon5server@gmail.com"
+            
+    2. (Optional) Set up a remote repository:
+            
+            git remote add origin https://<repository-address>.git
+            
+    3. (Optional) Set up `clean`/`smudge` scripts to avoid exposing sensitive data:
+        1. Create a `.gitattributes` file **in the git directory** (in this case `/etc`) with the following content:
+                
+                <pattern> filter=<filter_name>
+                
+            - `<pattern>` is a file glob (e.g. `*.conf`).
+            - `<filter_name>` is a custom name for your filter that has to match a filter section in your `.gitconfig`.
+        2. Add a filter to your `.gitconfig`:
+                
+                git config --global filter.<filter_name>.clean "<script> <parameters>"
+                git config --global filter.<filter_name>.smudge "<script> <parameters>"
+                
+            - `<filter_name>` is a custom name for your filter that has to match a filter command in the git directory's `.gitattribute` file.
+            - `<script>` and `<parameters>` are either a binary executable or a locally-executable script and the parameters it needs to process the contents of any file matched by `<pattern>` from `.gitattributes` piped to it using `STDIN`.
+3. Initialize `etckeeper` in the `/etc` directory (this creates a local repository):
+        
+        cd /etc
+        etckeeper init
+        
+4. Check which files will be added to source control:
+        
+        git status
+        
+5. Commit the files:
+        
+        git commit -m <message>
+        
+    - `<message>` is your custom commit message.
+6. Garbage-collect your `/etc` repository to save space:
+        
+        git gc
+        
