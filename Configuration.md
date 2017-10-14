@@ -203,7 +203,15 @@
         
         git push -u origin master
         
+    - `etckeeper` can automatically push your local repository to the remote repository with the `PUSH_REMOTE` hook in `/etc/etckeeper/etckeeper.conf`:
+            
+            PUSH_REMOTE="origin"
+            
 7. Garbage-collect your `/etc` repository to save space:
         
         git gc
+        
+8. Enable the `systemd` timer:
+        
+        systemd enable etckeeper.timer
         
