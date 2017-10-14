@@ -211,7 +211,8 @@
         
         git gc
         
-8. Enable the `systemd` timer:
+8. Enable and start the `systemd` timer:
         
+        systemd start etckeeper.timer
         systemd enable etckeeper.timer
         
