@@ -156,7 +156,7 @@
 
 [etckeeper](https://etckeeper.branchable.com/) is a collection of tools to let `/etc` be stored in a git, mercurial, bazaar or darcs repository.
 
-0. Since `/etc` is not user-readable, the following steps should be done as `root`.
+0. Since `/etc` is not user-writable, the following steps should be done as `root`.
 1. Install `etckeeper`:
         
         pacman -S etckeeper
@@ -184,7 +184,7 @@
                 git config --global filter.<filter_name>.smudge "<script> <parameters>"
                 
             - `<filter_name>` is a custom name for your filter that has to match a filter command in the git directory's `.gitattribute` file.
-            - `<script>` and `<parameters>` are either a binary executable or a locally-executable script and the parameters it needs to process the contents of any file matched by `<pattern>` from `.gitattributes` piped to it using `STDIN`.
+            - `<script>` and `<parameters>` are either a binary executable or a locally-executable script and the parameters it needs to process the contents of any file matched by `<pattern>` (from `.gitattributes`) piped to it using `STDIN`.
 3. Initialize `etckeeper` in the `/etc` directory (this creates a local repository):
         
         cd /etc
