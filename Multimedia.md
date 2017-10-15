@@ -56,6 +56,17 @@
         
     - Remember, `mpd` clients are only controlling the music; to listen to the HTTP stream, you have to load the `http://server:port` address in a music player, e.g. VLC.
 
+# ncmpcpp
+
+1. Install the `ncmpcpp` package:
+        
+        sudo pacman -S ncmpcpp
+        
+2. Set your desired options in `~/.ncmpcpp/config`.
+3. If you are connecting through PuTTY and see `q`s and `x`s instead of horizontal and vertical lines, this is due to PuTTY ignoring VT100 "Alternate character set" commands in UTF-8 mode [\[0\]](https://superuser.com/questions/278286/making-256-color-and-line-drawing-characters-both-work-in-putty). Run `ncmpcpp` through `screen` or `tmux` or tell `ncurses` to always use UTF-8 box-drawing characters:
+        
+        export NCURSES_NO_UTF8_ACS=1
+        
 # Emby
 
 1. Install the `emby-server` package:
