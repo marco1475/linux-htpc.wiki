@@ -195,7 +195,7 @@
         
 2. Download the `PKGBUILD` tarball from the Arch User Repository:
         
-        wget <url> .
+        wget <url>
         
 3. Extract the tarball to the AUR build directory created in step 1:
         
