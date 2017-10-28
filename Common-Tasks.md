@@ -171,9 +171,9 @@
 # Reading Boot Messages
 
 - The logs can be accessed through:
-    
-    journalctl -b
-    
+        
+        journalctl -b
+        
 - Boot messages are cleared because:
     1. The kernel parameters at boot have the `quiet` flag set.
         - To fix this, remove the `quiet` flag from `/esp/loader/entries/arch.conf`'s `options` line.
