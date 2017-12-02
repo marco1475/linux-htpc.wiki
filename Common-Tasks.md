@@ -155,11 +155,9 @@
 # Opening and Closing an Encrypted Partition (with LUKS)
     
     cryptsetup open --type luks /dev/sdaX <dev-mapper-name>
-    
-    - The partition appears under `/dev/mapper/<dev-mapper-name>`
-    
     cryptsetup close <dev-mapper-name>
     
+- The partition appears under `/dev/mapper/<dev-mapper-name>`
 
 # Updating `systemd-boot`
 
