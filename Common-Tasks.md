@@ -156,7 +156,7 @@
     
     cryptsetup open --type luks /dev/sdaX <dev-mapper-name>
     
-- The partition appears under `/dev/mapper/<dev-mapper-name>`
+    - The partition appears under `/dev/mapper/<dev-mapper-name>`
     
     cryptsetup close <dev-mapper-name>
     
