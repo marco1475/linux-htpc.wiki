@@ -59,13 +59,13 @@
 2. Create a new EFI system partition.
     1. Press `n` and hit `Enter` to create a new partition.
     2. Press `Enter` to accept the default partition number (in this case 1).
-    3. Press `Enter` again to accept the default first sector (in this case 2048).
+    3. Press `Enter` again to accept the default first sector (in this case 2048). **TODO: Different disks have different-sized sectors. What is this in MiB?**
     4. Enter `+1G` to set the last sector to be 1 GiB past the first sector.
     5. Enter `ef00` to set the partition type to `EFI System`.
 3. Create the root partition.
     1. Press `n` and hit `Enter` to create a new partition.
     2. Press `Enter` to accept the default partition number (in this case 2).
-    3. Press `Enter` again to accept the default first sector (in this case 2099200).
+    3. Press `Enter` again to accept the default first sector (in this case 2099200). **TODO: Different disks have different-sized sectors. What is this in MiB?**
     4. Enter `+60G` to set the last sector to be 60 GiB past the first sector.
     5. Press `Enter` to accept the default file system to be `Linux filesystem`.
 4. Press `p` to print out the partition table:
