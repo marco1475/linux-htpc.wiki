@@ -533,7 +533,7 @@ All these private keys share the same public key (the master key's). The public 
 1. Install [GPG4Win](https://www.gpg4win.org/), including GPA (GNU Privacy Assistant), and [PuTTY](http://www.putty.org/).
 2. Enable PuTTY support in GPG4Win using GPA:
     1. Navigate to Edit -> Backend Preferences.
-    2. Under the `GPG Agent` tab, enable `enable-putty-support`.
+    2. Under the `Private Keys` (or `GPG Agent`) tab, enable `enable-putty-support`.
     3. Restart the GPG agent.
 3. Add your public key to Kleopatra or GPA.
 4. If you are using PuTTY, you can just connect via SSH and you should be prompted for the PIN.
