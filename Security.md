@@ -536,13 +536,15 @@ All these private keys share the same public key (the master key's). The public 
     2. Under the `Private Keys` (GPG4Win 3.0 and newer) or `GPG Agent` (GPG4Win older than 3.0) tab, make sure `enable-putty-support` is checked.
     3. Restart the GPG agent.
 3. Import your public key to GPA.
-4. If you are using PuTTY, you can just connect via SSH and you should be prompted for the PIN.
-5. If you are using Cygwin, make sure that `gpg` is **not** installed, install `ssh-pageant`, and add the following to your `~/.bashrc` file:
+4. Ensure that no other smart card reader hardware or software is connected or running (e.g. eID).
+    - You can verify that the Yubikey is recognized by opening GPA's card manager where you should see the Yubikey and its information.
+5. If you are using PuTTY, you can just connect via SSH and you should be prompted for the PIN.
+6. If you are using Cygwin, make sure that `gpg` is **not** installed, install `ssh-pageant`, and add the following to your `~/.bashrc` file:
         
         # ssh-pageant
         eval $(/usr/bin/ssh-pageant -r -a "/tmp/.ssh-pageant-$USERNAME")
         
-6. If you reboot your machine, make sure to run GPA once to load the certificate into the GPG agent.
+7. If you reboot your machine, make sure to run GPA once to load the certificate into the GPG agent.
 
 ### macOS
 
