@@ -26,7 +26,7 @@
         - Prevent the creation of `.desktop` files that tell desktop managers which applications to use to open Google Docs, Sheets, etc.
         - Always export all Google Docs, Sheets, etc. as PDF and ODT or ODS files respectively.
             - The exported files will be created in a `<filename>_exports` directory next to the file.
-            - Do not add the export directories to your `.driveignore` (e.g. by adding `^.*_exports/.*$) because they wouldn't be removed if a remote file gets deleted.
+            - Do not add the export directories to your `.driveignore` (e.g. by adding `^.\*\_exports/.\*$`) because they wouldn't be removed if a remote file gets deleted.
             - Do not execute a `drive push` because it would upload the `<filename>_exports` directories to the cloud. (This shouldn't be a problem since we're using `drive` only to backup the cloud data.)
         - Re-export all Google Docs, Sheets, etc. even if they didn't change.
             - This is important for managing the exported files and keeping them in sync with the remote files.
