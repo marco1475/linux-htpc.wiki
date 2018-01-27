@@ -2,6 +2,12 @@
 
 1. Install the `drive` Golang script from [odeke-em](https://github.com/odeke-em/drive) from the [AUR](https://aur.archlinux.org/packages/drive/).
     - This will install Go on your machine.
+2. Initialize `drive`.
+        
+        drive init <google_drive_dir>
+        
+    - Open the URL provided on the command line in a browser logged into your Google account, give `drive` permission to access your Google Drive, and copy and paste the OAuth response key into the command line.
+
 
 ***
 
