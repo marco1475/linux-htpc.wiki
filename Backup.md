@@ -1,6 +1,6 @@
 # Synchronizing Google Drive
 
-1. Install the `drive` Golang script from [odeke-em](https://github.com/odeke-em/drive) from the [AUR](https://aur.archlinux.org/packages/drive/).
+1. Install the `drive` program from [odeke-em](https://github.com/odeke-em/drive) from the [AUR](https://aur.archlinux.org/packages/drive/).
     - This will install Go on your machine.
 
 2. Initialize `drive`:
