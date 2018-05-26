@@ -1,6 +1,6 @@
 # Caddy
 
-1. [Install](https://github.com/marco1475/linux-htpc/wiki/Common-Tasks#installing-aur-packages)`caddy` from [AUR](https://aur.archlinux.org/packages/caddy/).
+1. [Install](https://github.com/marco1475/linux-htpc/wiki/Common-Tasks#installing-aur-packages) `caddy` from [AUR](https://aur.archlinux.org/packages/caddy/).
 2. Set up a directory for your server:
         
         mkdir ~/server && cd !$
