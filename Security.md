@@ -335,7 +335,7 @@ All these private keys share the same public key (the master key's). The public 
     - The LiveCD environment should recognize the encrypted partition, ask you for the password, and automatically mount it under `/media/ubuntu/BACKUP`.
 9. Ensure that the generated keys will be stored on the encrypted USB drive:
         
-        sudo mkdir /media/ubuntu/BACKUP/.gnupg
+        mkdir /media/ubuntu/BACKUP/.gnupg
         ln -s /media/ubuntu/BACKUP/.gnupg .gnupg
         sudo chown -R $(whoami):$(whoami) ~/.gnupg
         sudo chmod 700 ~/.gnupg
@@ -349,7 +349,7 @@ All these private keys share the same public key (the master key's). The public 
 
 1. Start the `gpg` utility in expert mode:
         
-        gpg --expert --full-gen-key
+        gpg --expert --gen-key
         
 2. Select option `(8) RSA (set your own capabilities)`.
 3. Using the toggles `s`, `e`, and `a` change the `Current allowed actions` to just `Certify` and quit (`q`) when done.
@@ -367,37 +367,12 @@ All these private keys share the same public key (the master key's). The public 
         
 ## Generate a Revocation Certificate
 
-TODO:
-gpg --gen-revoke B8EFD59D > /media/USB/B8EFD59D-revocation-certificate.asc
+1. Generate a revocation certificate for the master key:
+        
+        gpg --gen-revoke <MASTER_KEY> > /media/ubuntu/BACKUP/<MASTER_KEY>-revocation-certificate.asc
+        
+2. Specify a reason for revocation (`1 = Key has been compromised` is as good as any).
 
-Create a revocation certificate for this key? (y/N) y
-Please select the reason for the revocation:         
-  0 = No reason specified
-  1 = Key has been compromised
-  2 = Key is superseded
-  3 = Key is no longer used
-  Q = Cancel
-(Probably you want to select 1 here)
-Your decision? 3
-Enter an optional description; end it with an empty line:
-> Using revocation certificate that was generated when key B8EFD59D was
-> first created.  It is very likely that I have lost access to the
-> private key.
-> 
-Reason for revocation: Key is no longer used
-Using revocation certificate that was generated when key B8EFD59D was
-first created.  It is very likely that I have lost access to the
-private key.
-Is this okay? (y/N) y
-                     
-ASCII armored output forced.
-Revocation certificate created.
-
-Please move it to a medium which you can hide away; if Mallory gets
-access to this certificate he can use it to make your key unusable.
-It is smart to print this certificate and store it away, just in case
-your media become unreadable.  But have some caution:  The print system of
-your machine might store the data and make it available to others!
 ## Generate the Encryption Key
 
 1. Edit the master key using `gpg`:
@@ -433,7 +408,7 @@ your machine might store the data and make it available to others!
 
 1. Export the master and encryption secret keys to a file on the encrypted USB drive:
       
-        gpg --export-secret-key <MASTER_KEY> > /media/USB/<MASTER_KEY>-<date>-<ENCRYPTION_KEY>-secret.pgp
+        gpg --export-secret-key <MASTER_KEY> > /media/ubuntu/BACKUP/<MASTER_KEY>-<date>-<ENCRYPTION_KEY>-secret.pgp
         
 ## For Each Yubikey
 
@@ -442,11 +417,12 @@ your machine might store the data and make it available to others!
         gpg --delete-secret-key <MASTER_KEY>
         gpg --import < /media/USB/<MASTER_KEY>-<date>-<ENCRYPTION_KEY>-secret.pgp
         
-2. Edit the newly-imported master key using `gpg`:
+2. Plug in the Yubikey.
+3. Edit the newly-imported master key using `gpg`:
         
         gpg --edit-key <MASTER_KEY>
         
-3. Generate the Yubikey-specific signing subkey:
+4. Generate the Yubikey-specific signing subkey:
     1. Add a `cardkey`:
             
             gpg> addcardkey
@@ -468,7 +444,7 @@ your machine might store the data and make it available to others!
                  card-no: 1234 56789001
             [ultimate] (1). <UserID>
 
-4. Generate the Yubikey-specific authentication subkey:
+5. Generate the Yubikey-specific authentication subkey:
     1. Add a `cardkey`:
             
             gpg> addcardkey
@@ -493,7 +469,7 @@ your machine might store the data and make it available to others!
                  card-no: 1234 56789001
             [ultimate] (1). <UserID>
             
-5. Move the locally-generated encryption subkey to the Yubikey:
+6. Move the locally-generated encryption subkey to the Yubikey:
     - Beware that this action will **remove** the encryption key from the local keychain. Make sure you have a backup that you can re-import for any subsequent Yubikeys!
     2. Use `toggle` and `key` to select the encryption subkey:
             
@@ -506,11 +482,11 @@ your machine might store the data and make it available to others!
             gpg> keytocard
             
     4. The Yubikey will flash and you will be prompted for the master key password.
-6. Save the master key:
+7. Save the master key:
         
         gpg> save
         
-7. The master key, stored on the encrypted USB drive, now has no encryption, signing, or authentication subkeys, because all of them have been moved to the Yubikey.
+8. The master key, stored on the encrypted USB drive, now has no encryption, signing, or authentication subkeys, because all of them have been moved to the Yubikey.
 
 ## Save and Distribute the Master Public Key
 
