@@ -365,6 +365,39 @@ All these private keys share the same public key (the master key's). The public 
               <MASTER_KEY>
         uid   <UserID>
         
+## Generate a Revocation Certificate
+
+TODO:
+gpg --gen-revoke B8EFD59D > /media/USB/B8EFD59D-revocation-certificate.asc
+
+Create a revocation certificate for this key? (y/N) y
+Please select the reason for the revocation:         
+  0 = No reason specified
+  1 = Key has been compromised
+  2 = Key is superseded
+  3 = Key is no longer used
+  Q = Cancel
+(Probably you want to select 1 here)
+Your decision? 3
+Enter an optional description; end it with an empty line:
+> Using revocation certificate that was generated when key B8EFD59D was
+> first created.  It is very likely that I have lost access to the
+> private key.
+> 
+Reason for revocation: Key is no longer used
+Using revocation certificate that was generated when key B8EFD59D was
+first created.  It is very likely that I have lost access to the
+private key.
+Is this okay? (y/N) y
+                     
+ASCII armored output forced.
+Revocation certificate created.
+
+Please move it to a medium which you can hide away; if Mallory gets
+access to this certificate he can use it to make your key unusable.
+It is smart to print this certificate and store it away, just in case
+your media become unreadable.  But have some caution:  The print system of
+your machine might store the data and make it available to others!
 ## Generate the Encryption Key
 
 1. Edit the master key using `gpg`:
