@@ -27,6 +27,7 @@
     pacman -Syu
     pacdiff
     
+- You will need to install the `pacman-contrib` package to get `pacdiff`.
 - If the kernel gets updated, don't forget to restart, otherwise you'll get weird errors.
 
 # `vimdiff` Commands
